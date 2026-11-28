@@ -175,7 +175,7 @@ end
 function SWEP:HandleBulletCallback(iteration, attacker, tr, damage)
 	iteration = iteration + 1
 
-	if iteration > (maxIterations[self:GetPrimaryAmmoType()] or 14) then
+	if iteration > (maxIterations[self.Primary.Ammo] or 14) then
 		return
 	end
 
