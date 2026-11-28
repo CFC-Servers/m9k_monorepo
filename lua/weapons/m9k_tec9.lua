@@ -63,5 +63,5 @@ SWEP.CustomIdleAng = Vector(0, -1, 0)
 SWEP.SightsPos = Vector(2.5, 0, 0) -- Applied while aiming
 SWEP.SightsAng = Vector(0, -1, 0)
 
-SWEP.RunSightsPos = Vector( -5.434, -1.181, 0.393 ) -- Applied while sprinting
+SWEP.RunSightsPos = Vector( -5.434, -1.181, -1 ) -- Applied while sprinting
 SWEP.RunSightsAng = Vector( -6.89, -42.166, 0 )

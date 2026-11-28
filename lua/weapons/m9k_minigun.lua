@@ -57,8 +57,8 @@ SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
 SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.RunSightsPos = Vector( 0, -11.148, -8.033 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( 55.082, 0, 0 )
+SWEP.RunSightsPos = Vector( 2, -5, 0 ) -- Applied while sprinting
+SWEP.RunSightsAng = Vector( -5, 30, 0 )
 
 function SWEP:ShouldAimState()
 	return false
