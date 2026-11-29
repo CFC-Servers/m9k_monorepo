@@ -68,11 +68,11 @@ function SWEP:GetAimCone()
 	return isDoubleShot and 0.06 or 0.03
 end
 
-function SWEP:FireEffects()
+function SWEP:FireEffects(tab)
 	self:GetOwner():SetAnimation(PLAYER_ATTACK1)
 
 	self:EmitSound(isDoubleShot and "dbarrel_dblast" or "Double_Barrel.Single")
-	self:SetWeaponAnim(ACT_VM_PRIMARYATTACK)
+	tab.SetWeaponAnim(self, tab, ACT_VM_PRIMARYATTACK)
 end
 
 function SWEP:ModifyBullet(bullet)
