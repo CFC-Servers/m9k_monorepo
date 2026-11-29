@@ -59,7 +59,7 @@ end
 function SWEP:SetWeaponAnim(act)
 	local finish = BaseClass.SetWeaponAnim(self, act)
 
-	if act == ACT_VM_RELOAD and self.ShellTime != 0 then
+	if act == ACT_VM_RELOAD and self.ShellTime ~= 0 then
 		return CurTime() + self.ShellTime
 	end
 

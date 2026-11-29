@@ -14,7 +14,7 @@ end
 function SWEP:UpdateRunning()
 	local running = isRunning(self)
 
-	if running != self:GetRunning() then
+	if running ~= self:GetRunning() then
 		self[running and "StartRunning" or "StopRunning"](self)
 	end
 

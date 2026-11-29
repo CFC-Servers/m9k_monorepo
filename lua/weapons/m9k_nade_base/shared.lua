@@ -52,7 +52,7 @@ function SWEP:Holster()
 end
 
 function SWEP:PrimeThrow(roll)
-	if self:GetThrowTime() != 0 or self:GetReloadTime() != 0 then
+	if self:GetThrowTime() ~= 0 or self:GetReloadTime() ~= 0 then
 		return
 	end
 
