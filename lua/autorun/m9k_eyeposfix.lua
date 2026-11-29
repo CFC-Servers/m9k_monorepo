@@ -1,16 +1,12 @@
-local PLAYER = FindMetaTable( "Player" )
+local PLAYER = FindMetaTable("Player")
 local PLAYER_GetShootPos = PLAYER.GetShootPos
 
 function PLAYER:M9K_GetShootPos()
-    local realShootPos = self.M9K_RealShootpos
-    if realShootPos then
-        return realShootPos
-    end
-
-    return PLAYER_GetShootPos( self )
+    return self.M9K_RealShootpos or PLAYER_GetShootPos(self)
 end
 
-
-hook.Add( "SetupMove", "M9K_ShootPosPredFix", function( ply, _mv, _cmd )
-    ply.M9K_RealShootpos = PLAYER_GetShootPos( ply )
+hook.Add( "SetupMove", "M9K_ShootPosPredFix", function(ply, mv, cmd)
+    if cmd:KeyDown(IN_ATTACK) then
+        ply.M9K_RealShootpos = PLAYER_GetShootPos(ply)
+    end
 end )
