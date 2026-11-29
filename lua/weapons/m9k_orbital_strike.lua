@@ -145,11 +145,7 @@ function SWEP:PrimaryAttack()
 	self:SetNextPrimaryFire(CurTime() + 15)
 
 	if SERVER and self:Ammo1() == 0 then
-		timer.Simple(0, function()
-			if self:IsValid() and ply:IsValid() then
-				ply:StripWeapon(self:GetClass())
-			end
-		end)
+		ply:StripWeapon(self:GetClass())
 	end
 end
 

@@ -72,11 +72,7 @@ function SWEP:PrimaryAttack()
 		phys:SetVelocity(dir * 2000)
 
 		if self:Ammo1() == 0 then
-			timer.Simple(0, function()
-				if self:IsValid() and ply:IsValid() then
-					ply:StripWeapon(self:GetClass())
-				end
-			end)
+			ply:StripWeapon(self:GetClass())
 		end
 	end
 

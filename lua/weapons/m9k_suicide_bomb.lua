@@ -109,7 +109,6 @@ function SWEP:PlantC4()
 	self:TakePrimaryAmmo(1)
 
 	local ply = self:GetOwner()
-
 	ply:SetAnimation(PLAYER_ATTACK1)
 
 	self:SendWeaponAnim(ACT_VM_DRAW)
@@ -147,11 +146,7 @@ function SWEP:PlantC4()
 		end
 
 		if self:Ammo1() == 0 then
-			timer.Simple(0, function()
-				if self:IsValid() and ply:IsValid() then
-					ply:StripWeapon(self:GetClass())
-				end
-			end)
+			ply:StripWeapon(self:GetClass())
 		end
 	end
 end

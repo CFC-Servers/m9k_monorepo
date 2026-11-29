@@ -245,11 +245,6 @@ function SWEP:Throw(class, snd)
 		local phys = ent:GetPhysicsObject()
 		phys:SetVelocity(ply:GetAimVector() * 1500)
 		phys:AddAngleVelocity(Vector(0, 500, 0))
-
-		timer.Simple(0, function()
-			if self:IsValid() and ply:IsValid() then
-				ply:StripWeapon(self:GetClass())
-			end
-		end)
+		ply:StripWeapon(self:GetClass())
 	end
 end

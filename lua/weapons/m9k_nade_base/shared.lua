@@ -120,13 +120,7 @@ function SWEP:FinishReload(tab)
 
 	if self:Ammo1() == 0 then
 		if SERVER then
-			local ply = self:GetOwner()
-
-			timer.Simple(0, function()
-				if self:IsValid() and ply:IsValid() then
-					ply:StripWeapon(self:GetClass())
-				end
-			end)
+			self:GetOwner():StripWeapon(self:GetClass())
 		end
 	else
 		local next_fire = CurTime() + self:SequenceDuration()
