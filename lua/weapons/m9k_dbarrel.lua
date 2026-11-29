@@ -75,7 +75,7 @@ function SWEP:FireEffects(tab)
 	tab.SetWeaponAnim(self, tab, ACT_VM_PRIMARYATTACK)
 end
 
-function SWEP:ModifyBullet(bullet)
+function SWEP:ModifyBullet(tab, bullet)
 	if isDoubleShot then
 		bullet.Num = 31
 	end
