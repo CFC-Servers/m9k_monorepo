@@ -4,7 +4,7 @@ import sys
 
 RESOLUTION = 256
 
-if len(sys.argv) != 2:
+if len(sys.argv) ~= 2:
     print(f'Usage: python {os.path.basename(__file__)} <directory>')
     sys.exit(1)
 

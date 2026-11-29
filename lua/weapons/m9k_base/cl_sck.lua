@@ -91,7 +91,7 @@ function SWEP:GetBoneScale(vm, index)
 
 	bone.Scale = mod and Vector(mod.Scale) or Vector(1, 1, 1)
 
-	if bone.Scale != nan and bone.Parent != -1 then
+	if bone.Scale ~= nan and bone.Parent ~= -1 then
 		bone.Scale:Mul(self:GetBoneScale(vm, bone.Parent))
 	end
 
@@ -103,16 +103,16 @@ function SWEP:ApplyBoneMods(vm)
 		local mod = self.ViewModelBoneMods[vm:GetBoneName(i)]
 		local scale = self:GetBoneScale(vm, i)
 
-		if scale != vector_one then
+		if scale ~= vector_one then
 			vm:ManipulateBoneScale(i, scale)
 		end
 
 		if mod then
-			if mod.Ang != angle_zero then
+			if mod.Ang ~= angle_zero then
 				vm:ManipulateBoneAngles(i, mod.Ang)
 			end
 
-			if mod.Pos != vector_origin then
+			if mod.Pos ~= vector_origin then
 				vm:ManipulateBonePosition(i, mod.Pos)
 			end
 		end
@@ -123,15 +123,15 @@ function SWEP:ResetBoneMods(vm)
 	for i = 0, vm:GetBoneCount() - 1 do
 		local scale = self:GetBoneScale(vm, i)
 
-		if scale != vector_one then
+		if scale ~= vector_one then
 			vm:ManipulateBoneScale(i, vector_one)
 		end
 
-		if vm:GetManipulateBoneAngles(i) != angle_zero then
+		if vm:GetManipulateBoneAngles(i) ~= angle_zero then
 			vm:ManipulateBoneAngles(i, angle_zero)
 		end
 
-		if vm:GetManipulateBonePosition(i) != vector_origin then
+		if vm:GetManipulateBonePosition(i) ~= vector_origin then
 			vm:ManipulateBonePosition(i, vector_origin)
 		end
 	end
