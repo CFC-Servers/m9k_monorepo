@@ -248,7 +248,11 @@ local blockedSilencerEvents = {
 }
 
 function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
-	if self.AlwaysSilenced or self:GetSilencer() then
-		return blockedSilencerEvents[event]
+	if (self.AlwaysSilenced or self:GetSilencer()) and blockedSilencerEvents[event] then
+		return true
+	end
+
+	if CLIENT then -- weapon_base only defines FireAnimationEvent on the client
+		return BaseClass.FireAnimationEvent(self, pos, ang, event, options, ent)
 	end
 end
