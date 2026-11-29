@@ -133,7 +133,7 @@ function SWEP:IsEmpty()
 		return self:Ammo1() == 0
 	end
 
-	return self:Clip1() == 0
+	return self:Clip1() <= 0
 end
 
 function SWEP:CanPrimaryAttack()
