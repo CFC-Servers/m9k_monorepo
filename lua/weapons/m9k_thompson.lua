@@ -30,8 +30,8 @@ SWEP.HoldType = "smg"
 -- Stats
 SWEP.Primary.Ammo = "smg1"
 SWEP.Primary.Automatic = true
-SWEP.Primary.ClipSize = 30
-SWEP.Primary.DefaultClip = 60
+SWEP.Primary.ClipSize = 75
+SWEP.Primary.DefaultClip = 150
 
 SWEP.Primary.RPM = 575 -- Rounds Per Minute
 SWEP.Primary.NumShots = 1 -- Bullets fired per shot
