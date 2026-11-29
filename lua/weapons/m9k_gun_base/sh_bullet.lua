@@ -74,7 +74,7 @@ function SWEP:BulletPenetration(iteration, attacker, tr, damage)
 		whitelist = true
 	})
 
-	if backTrace.AllSolid or backTrace.Entity != tr.Entity then return false end -- Bugfix, can penetrate world now
+	if backTrace.AllSolid or backTrace.Entity ~= tr.Entity then return false end -- Bugfix, can penetrate world now
 	if not backTrace.Hit then return false end
 	if backTrace.Fraction >= 0.99 or backTrace.Fraction <= 0.01 then return false end
 
@@ -131,7 +131,7 @@ end
 function SWEP:BulletRicochet(iteration, attacker, tr, damage)
 	if ricochetBlacklist[self.Primary.Ammo] or not sharedRandomChance("m9k_ricochet", 40) then return false end
 
-	if tr.MatType != MAT_METAL then
+	if tr.MatType ~= MAT_METAL then
 		-- None of this other code makes sense so I'm just leaving it
 		if IsFirstTimePredicted() then
 			EmitSound("m9k_ricochet_miss", tr.HitPos, 0)

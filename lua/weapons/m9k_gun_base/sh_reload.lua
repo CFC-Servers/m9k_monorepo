@@ -3,7 +3,7 @@ AddCSLuaFile()
 local cvar_WeaponStrip = GetConVar("M9KWeaponStrip")
 
 function SWEP:IsReloading()
-	return self:GetFinishReload() != 0
+	return self:GetFinishReload() ~= 0
 end
 
 function SWEP:CheckAmmo()
