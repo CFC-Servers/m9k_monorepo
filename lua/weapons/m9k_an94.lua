@@ -83,11 +83,11 @@ function SWEP:TakeAmmo(tab)
 	self:TakePrimaryAmmo(isBurstShot and 2 or 1)
 end
 
-function SWEP:FireEffects()
+function SWEP:FireEffects(tab)
 	self:GetOwner():SetAnimation(PLAYER_ATTACK1)
 
 	self:EmitSound(isBurstShot and "an94.Double" or "an94.Single")
-	self:SetWeaponAnim(ACT_VM_PRIMARYATTACK)
+	tab.SetWeaponAnim(self, tab, ACT_VM_PRIMARYATTACK)
 end
 
 function SWEP:ModifyBullet(tab, bullet)
