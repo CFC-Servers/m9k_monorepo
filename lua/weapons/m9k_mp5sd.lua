@@ -55,6 +55,7 @@ SWEP.Secondary.IronFOV = 65 -- This sucks, it'll work but SWEP.Secondary.ScopeZo
 -- Extra modes
 SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
+SWEP.AlwaysSilenced = true -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 
 -- Viewmodel offsets
 SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle

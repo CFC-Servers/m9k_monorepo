@@ -55,6 +55,7 @@ SWEP.Secondary.IronFOV = 60 -- This sucks, it'll work but SWEP.Secondary.ScopeZo
 -- Extra modes
 SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
+SWEP.AlwaysSilenced = true -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 
 -- Viewmodel offsets
 SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
@@ -65,13 +66,3 @@ SWEP.SightsAng = Vector(0, 0, -1)
 
 SWEP.RunSightsPos = Vector (2, -1.043, -1) -- Applied while sprinting
 SWEP.RunSightsAng = Vector (-11.5931, 48.4648, -19.7039)
-
-local blocked = {
-	[5001] = true, -- CL_EVENT_MUZZLEFLASH0
-	[21] = true, -- AE_MUZZLEFLASH
-	[22] = true -- AE_NPC_MUZZLEFLASH
-}
-
-function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
-	return blocked[event]
-end

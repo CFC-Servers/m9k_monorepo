@@ -63,6 +63,7 @@ SWEP.ViewModelCorrection = 0.5 -- How much correction to apply to SWEP.ViewModel
 -- Extra modes
 SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
+SWEP.AlwaysSilenced = false -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 
 -- Viewmodel offsets
 SWEP.CustomIdlePos = Vector(0, 0, 0)
@@ -237,5 +238,17 @@ function SWEP:OnReloaded()
 
 	if CLIENT then
 		self.BaseViewModelFOV = self.ViewModelFOV
+	end
+end
+
+local blockedSilencerEvents = {
+	[5001] = true, -- CL_EVENT_MUZZLEFLASH0
+	[21] = true, -- AE_MUZZLEFLASH
+	[22] = true -- AE_NPC_MUZZLEFLASH
+}
+
+function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
+	if self.AlwaysSilenced or self:GetSilencer() then
+		return blockedSilencerEvents[event]
 	end
 end

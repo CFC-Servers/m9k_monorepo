@@ -61,6 +61,7 @@ SWEP.ReticleScale = 0.6
 -- Extra modes
 SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
+SWEP.AlwaysSilenced = true -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 SWEP.BoltAction = false -- Forces unscoping between shots
 
 -- Viewmodel offsets
@@ -72,13 +73,3 @@ SWEP.SightsAng = Vector(0, 0, 0)
 
 SWEP.RunSightsPos = Vector( -3.1731, -5.3573, 1.4608 ) -- Applied while sprinting
 SWEP.RunSightsAng = Vector( -18.7139, -48.1596, 0 )
-
-local blocked = {
-	[5001] = true, -- CL_EVENT_MUZZLEFLASH0
-	[21] = true, -- AE_MUZZLEFLASH
-	[22] = true -- AE_NPC_MUZZLEFLASH
-}
-
-function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
-	return blocked[event]
-end
