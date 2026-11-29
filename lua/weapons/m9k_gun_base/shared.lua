@@ -116,14 +116,14 @@ end
 function SWEP:Deploy()
 	self:SetHoldType(self.HoldType)
 	self:SetActiveRecoil(angle_zero)
-
-	self:SetNextPrimaryFire(self:SetWeaponAnim(self:GetSilencer() and ACT_VM_DRAW_SILENCED or ACT_VM_DRAW))
+	self:SetNextPrimaryFire(self:SetWeaponAnim(self:GetTable(), self:GetSilencer() and ACT_VM_DRAW_SILENCED or ACT_VM_DRAW))
 
 	return true
 end
 
 function SWEP:Holster()
-	self:AbortReload() -- Cancel any in-progress reloads
+	local tab = self:GetTable()
+	tab.AbortReload(self, tab) -- Cancel any in-progress reloads
 
 	return true
 end
@@ -136,100 +136,101 @@ function SWEP:IsEmpty()
 	return self:Clip1() == 0
 end
 
-function SWEP:CanPrimaryAttack()
-	if self:IsReloading() then return false end
+function SWEP:CanPrimaryAttack(tab)
+	if tab.IsReloading(self, tab) then
+		return false
+	end
 
-	if self:IsEmpty() then
+	if tab.IsEmpty(self) then
 		self:EmitSound("Weapon_Pistol.Empty")
-		self:StartReload()
-		self.Primary.Automatic = false -- Anti-sound spam
+		tab.StartReload(self, tab)
+		tab.Primary.Automatic = false -- Anti-sound spam
 
 		return false
 	end
 
-	if not self.CanShootWhileRunning and self:GetRunning() then
+	if not tab.CanShootWhileRunning and tab.GetRunning(self) then
 		return false
 	end
 
 	return true
 end
 
-function SWEP:TakeAmmo()
-	self:TakePrimaryAmmo(1)
+function SWEP:TakeAmmo(tab)
+	tab.TakePrimaryAmmo(self, 1)
 end
 
 function SWEP:PrimaryAttack()
-	if not self:CanPrimaryAttack() then return end
+	local tab = self:GetTable()
+	if not tab.CanPrimaryAttack(self, tab) then return end
 
-	self.Primary.Automatic = self:GetAutomatic()
+	tab.Primary.Automatic = tab.GetAutomatic(self)
 
-	self:TakeAmmo()
+	tab.TakeAmmo(self, tab)
+	tab.FireEffects(self, tab)
+	tab.FireWeapon(self, tab)
 
-	self:FireEffects()
-	self:FireWeapon()
-
-	local delay = 1 / (self.Primary.RPM / 60)
-
+	local delay = 1 / (tab.Primary.RPM / 60)
 	self:SetNextPrimaryFire(CurTime() + delay)
-	self:SetCheckAmmo(CurTime() + delay)
+	tab.SetCheckAmmo(self, CurTime() + delay)
 end
 
 function SWEP:SecondaryAttack()
 end
 
-function SWEP:ShouldRunState()
-	if self.CanShootWhileRunning then return false end
-	if self:IsReloading() then return false end
+function SWEP:ShouldRunState(tab)
+	if tab.CanShootWhileRunning then return false end
+	if tab.IsReloading(self, tab) then return false end
 
-	return self:GetRunning()
+	return tab.GetRunning(self)
 end
 
-function SWEP:ShouldAimState()
-	if self:GetRunning() then return false end
+function SWEP:ShouldAimState(tab)
+	if tab.GetRunning(self) then return false end
 
 	local ply = self:GetOwner()
-
 	return ply:KeyDown(IN_ATTACK2) and not ply:KeyDown(IN_USE)
 end
 
-function SWEP:UpdateStates()
-	local running = self:ShouldRunState()
-	local aiming = self:ShouldAimState()
+function SWEP:UpdateStates(tab)
+	local running = tab.ShouldRunState(self, tab)
+	local aiming = tab.ShouldAimState(self, tab)
 
-	local rate = FrameTime() / self.IronSightTime
-
-	self:SetRunState(math.Approach(self:GetRunState(), running and 1 or 0, rate))
-	self:SetAimState(math.Approach(self:GetAimState(), aiming and 1 or 0, rate))
+	local rate = FrameTime() / tab.IronSightTime
+	tab.SetRunState(self, math.Approach(tab.GetRunState(self), running and 1 or 0, rate))
+	tab.SetAimState(self, math.Approach(tab.GetAimState(self), aiming and 1 or 0, rate))
 end
 
-function SWEP:SetWeaponAnim(act)
+function SWEP:SetWeaponAnim(tab, act)
 	self:SendWeaponAnim(act)
 
 	local finish = CurTime() + self:SequenceDuration()
-	self:SetNextIdle(finish)
+	tab.SetNextIdle(self, finish)
 
 	return finish
 end
 
 -- Important for any code that does prediction-y stuff
-function SWEP:PredictionThink()
-	self:UpdateRunning()
-	self:UpdateModes()
-	self:UpdateRecoil()
-	self:UpdateReload()
+function SWEP:PredictionThink(tab)
+	tab.UpdateRunning(self, tab)
+	tab.UpdateModes(self, tab)
+	tab.UpdateRecoil(self, tab)
+	tab.UpdateReload(self, tab)
 
-	if self:GetNextIdle() <= CurTime() then
-		self:SetWeaponAnim(self:GetSilencer() and ACT_VM_IDLE_SILENCED or ACT_VM_IDLE)
+	if tab.GetNextIdle(self) <= CurTime() then
+		tab.SetWeaponAnim(self, tab, tab.GetSilencer(self) and ACT_VM_IDLE_SILENCED or ACT_VM_IDLE)
 	end
 end
 
 function SWEP:Think()
+	local tab = self:GetTable()
+
 	-- Alternatively: if SERVER or not game.SinglePlayer() then
 	if GetPredictionPlayer():IsValid() then
-		self:PredictionThink()
+		tab.PredictionThink(self, tab)
 	end
 
-	self:UpdateStates()
+	tab.UpdateStates(self, tab)
 end
 
 function SWEP:OnReloaded()

@@ -63,15 +63,15 @@ end
 
 local isDoubleShot = false
 
-function SWEP:TakeAmmo()
-	self:TakePrimaryAmmo(isDoubleShot and 2 or 1)
+function SWEP:TakeAmmo(tab)
+	tab.TakePrimaryAmmo(self, isDoubleShot and 2 or 1)
 end
 
 function SWEP:GetAimCone()
 	return isDoubleShot and 0.06 or 0.03
 end
 
-function SWEP:ModifyBullet(bullet)
+function SWEP:ModifyBullet(tab, bullet)
 	if isDoubleShot then
 		bullet.Num = 31
 	end

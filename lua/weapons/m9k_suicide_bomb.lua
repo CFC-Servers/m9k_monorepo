@@ -74,7 +74,8 @@ function SWEP:SecondaryAttack()
 	self:SetNextSecondaryFire(CurTime() + 0.1)
 	self:EmitSound("C4.PlantSound")
 
-	local delay = self:GetDelay()
+	local tab = self:GetTable()
+	local delay = tab.GetDelay(self)
 
 	if delay == 5 then
 		delay = 10
@@ -88,7 +89,7 @@ function SWEP:SecondaryAttack()
 		delay = 5
 	end
 
-	self:SetDelay(delay)
+	tab.SetDelay(self, delay)
 
 	if SERVER then
 		local ply = self:GetOwner()
@@ -147,11 +148,9 @@ function SWEP:PlantC4()
 
 		if self:Ammo1() == 0 then
 			timer.Simple(0, function()
-				if not self:IsValid() or not ply:IsValid() then
-					return
+				if self:IsValid() and ply:IsValid() then
+					ply:StripWeapon(self:GetClass())
 				end
-
-				ply:StripWeapon(self:GetClass())
 			end)
 		end
 	end
@@ -180,7 +179,6 @@ function SWEP:Suicide()
 
 	if SERVER then
 		ply:Kill()
-
 		util.ScreenShake(pos, 2000, 255, 2.5, 1250)
 		util.BlastDamage(self, ply, pos, 500, 500)
 	end
@@ -189,16 +187,17 @@ function SWEP:Suicide()
 end
 
 function SWEP:Think()
-	local time = self:GetFinishPlant()
+	local tab = self:GetTable()
+	local time = tab.GetFinishPlant(self)
 	local ct = CurTime()
 
 	if time > 0 and time <= ct then
-		self:SetFinishPlant(0)
+		tab.SetFinishPlant(self, 0)
 
-		if self:GetDelay() == 0 then
-			self:Suicide()
+		if tab.GetDelay(self) == 0 then
+			tab.Suicide(self)
 		else
-			self:PlantC4()
+			tab.PlantC4(self)
 		end
 	end
 end

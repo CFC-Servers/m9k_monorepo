@@ -76,24 +76,28 @@ function SWEP:ToggleFiremode()
 	self:EmitSound("Weapon_AR2.Empty")
 end
 
-function SWEP:TakeAmmo()
-	self:TakePrimaryAmmo(self:GetAutomatic() and 1 or 2)
+function SWEP:TakeAmmo(tab)
+	tab.TakePrimaryAmmo(self, tab.GetAutomatic(self) and 1 or 2)
 end
 
-function SWEP:FireEffects()
+function SWEP:FireEffects(tab)
 	self:GetOwner():SetAnimation(PLAYER_ATTACK1)
 
-	self:EmitSound(self:GetAutomatic() and "an94.Single" or "an94.Double")
-	self:SetWeaponAnim(ACT_VM_PRIMARYATTACK)
+	self:EmitSound(tab.GetAutomatic(self) and "an94.Single" or "an94.Double")
+	tab.SetWeaponAnim(self, tab, ACT_VM_PRIMARYATTACK)
 end
 
-function SWEP:ModifyBullet(bullet)
-	if not self:GetAutomatic() then
-		local spread = self:GetAimCone()
+function SWEP:ModifyBullet(tab, bullet)
+	if not tab.GetAutomatic(self) then
+		local spread = tab.GetAimCone(self, tab)
 		local owner = self:GetOwner()
 
+		local dir = owner:GetAimVector():Angle()
+		dir:Add(owner:GetViewPunchAngles())
+		dir = dir:Forward()
+
 		bullet.Num = 2
-		bullet.Dir = (owner:GetAimVector():Angle() + owner:GetViewPunchAngles()):Forward()
+		bullet.Dir = dir
 		bullet.Spread = Vector(spread, spread)
 	end
 end

@@ -146,11 +146,9 @@ function SWEP:PrimaryAttack()
 
 	if SERVER and self:Ammo1() == 0 then
 		timer.Simple(0, function()
-			if not self:IsValid() or not ply:IsValid() then
-				return
+			if self:IsValid() and ply:IsValid() then
+				ply:StripWeapon(self:GetClass())
 			end
-
-			ply:StripWeapon(self:GetClass())
 		end)
 	end
 end
@@ -162,9 +160,8 @@ function SWEP:Reload()
 end
 
 function SWEP:Think()
-	local ply = self:GetOwner()
-
-	self:SetAimState(math.Approach(self:GetAimState(), ply:KeyDown(IN_ATTACK2) and 1 or 0, FrameTime() / 0.15))
+	local tab = self:GetTable()
+	tab.SetAimState(self, math.Approach(tab.GetAimState(self), self:GetOwner():KeyDown(IN_ATTACK2) and 1 or 0, FrameTime() / 0.15))
 end
 
 -- mathlib.h
@@ -177,8 +174,8 @@ local function simpleSplineRemapValClamped(value, a, b, c, d)
 	return c + (d - c) * (3 * valueSquared - 2 * valueSquared * value)
 end
 
-function SWEP:GetZoom()
-	return simpleSplineRemapValClamped(self:GetAimState(), 0, 1, 1, 5)
+function SWEP:GetZoom(tab)
+	return simpleSplineRemapValClamped(tab.GetAimState(self), 0, 1, 1, 5)
 end
 
 function SWEP:TranslateFOV(fov)
@@ -188,7 +185,8 @@ function SWEP:TranslateFOV(fov)
 		return
 	end
 
-	return fov / self:GetZoom()
+	local tab = self:GetTable()
+	return fov / tab.GetZoom(self, tab)
 end
 
 if CLIENT then

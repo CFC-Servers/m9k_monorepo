@@ -117,20 +117,26 @@ function SWEP:Deploy()
 	return true
 end
 
-function SWEP:CanPrimaryAttack()
-	if self:GetBricked() or self:GetDeployTimer() > CurTime() then
+function SWEP:CanPrimaryAttack(tab)
+	if tab.GetBricked(self) or tab.GetDeployTimer(self) > CurTime() then
 		return false
 	end
 
-	return BaseClass.CanPrimaryAttack(self)
+	return BaseClass.CanPrimaryAttack(self, tab)
 end
 
 function SWEP:Think()
 	BaseClass.Think(self)
 
-	if SERVER and self.NextBeep and self.NextBeep <= CurTime() then
+	if CLIENT then
+		return
+	end
+
+	local tab = self:GetTable()
+
+	if tab.NextBeep and tab.NextBeep <= CurTime() then
 		local ply = self:GetOwner()
-		local timeLeft = self:GetDeployTimer() - CurTime()
+		local timeLeft = tab.GetDeployTimer(self) - CurTime()
 
 		if timeLeft <= 5 then
 			self:EmitSound("C4.PlantSound")
@@ -143,30 +149,29 @@ function SWEP:Think()
 		end
 
 		if timeLeft > 0 then
-			self.NextBeep = CurTime() + math.min(timeLeft, 1)
+			tab.NextBeep = CurTime() + math.min(timeLeft, 1)
 		else
-			self.NextBeep = nil
+			tab.NextBeep = nil
 		end
 	end
 end
 
-function SWEP:SetWeaponAnim(act)
+function SWEP:SetWeaponAnim(tab, act)
 	if act == ACT_VM_IDLE then return end
-
-	return BaseClass.SetWeaponAnim(self, act)
+	return BaseClass.SetWeaponAnim(self, tab, act)
 end
 
-function SWEP:FireWeapon()
+function SWEP:FireWeapon(tab)
 	if SERVER then
 		local owner = self:GetOwner()
 		local ent = ents.Create("m9k_launched_davycrockett")
 
-		ent:SetPos(self:GetShootPos())
+		ent:SetPos(tab.GetShootPos(self))
 		ent:SetAngles(owner:GetAimVector():Angle() + Angle(90, 0, 0))
 		ent:SetOwner(owner)
 		ent:Spawn()
 		ent:Activate()
 	end
 
-	self:AddRecoil()
+	tab.AddRecoil(self, tab)
 end

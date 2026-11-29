@@ -63,16 +63,17 @@ function SWEP:SetupDataTables()
 end
 
 function SWEP:PrimaryAttack()
-	local sequence = self:GetAltSlash() and "midslash2" or "midslash1"
-
-	self:StartAttack(1, sequence, 0.35)
-	self:SetAltSlash(not self:GetAltSlash())
+	local tab = self:GetTable()
+	tab.StartAttack(self, tab, 1, tab.GetAltSlash(self) and "midslash2" or "midslash1", 0.35)
+	tab.SetAltSlash(self, not tab.GetAltSlash(self))
 end
 
 function SWEP:SecondaryAttack()
-	self:StartAttack(2, "stab", 1.25)
+	local tab = self:GetTable()
+	tab.StartAttack(self, tab, 2, "stab", 1.25)
 end
 
 function SWEP:Reload()
-	self:Throw("m9k_thrown_spec_knife", "weapons/blades/woosh.ogg")
+	local tab = self:GetTable()
+	tab.Throw(self, "m9k_thrown_spec_knife", "weapons/blades/woosh.ogg")
 end

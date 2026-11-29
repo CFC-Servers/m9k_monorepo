@@ -56,65 +56,62 @@ function SWEP:SetupDataTables()
 	self:NetworkVar("Bool", "LastReload")
 end
 
-function SWEP:SetWeaponAnim(act)
-	local finish = BaseClass.SetWeaponAnim(self, act)
+function SWEP:SetWeaponAnim(tab, act)
+	local finish = BaseClass.SetWeaponAnim(self, tab, act)
 
-	if act == ACT_VM_RELOAD and self.ShellTime ~= 0 then
-		return CurTime() + self.ShellTime
+	if act == ACT_VM_RELOAD and tab.ShellTime ~= 0 then
+		return CurTime() + tab.ShellTime
 	end
 
 	return finish
 end
 
 function SWEP:PrimaryAttack()
-	if self:IsReloading() and not self:GetLastReload() and self:Clip1() > 0 then
-		self:SetFinishReload(self:SetWeaponAnim(ACT_SHOTGUN_RELOAD_FINISH))
-		self:SetLastReload(true)
+	local tab = self:GetTable()
 
+	if tab.IsReloading(self, tab) and not tab.GetLastReload(self) and self:Clip1() > 0 then
+		tab.SetFinishReload(self, tab.SetWeaponAnim(self, tab, ACT_SHOTGUN_RELOAD_FINISH))
+		tab.SetLastReload(self, true)
 		return
 	end
 
 	BaseClass.PrimaryAttack(self)
 end
 
-function SWEP:StartReload()
-	if not self:CanReload() then return end
+function SWEP:StartReload(tab)
+	if not tab.CanReload(self, tab) then return end
 
 	self:GetOwner():SetAnimation(PLAYER_RELOAD)
-
-	self:SetFinishReload(self:SetWeaponAnim(ACT_SHOTGUN_RELOAD_START))
-	self:SetFirstReload(true)
+	tab.SetFinishReload(self, tab.SetWeaponAnim(self, tab, ACT_SHOTGUN_RELOAD_START))
+	tab.SetFirstReload(self, true)
 end
 
-function SWEP:FinishReload()
-	self:SetFinishReload(0)
+function SWEP:FinishReload(tab)
+	tab.SetFinishReload(self, 0)
 
-	local last = self:GetLastReload()
+	local last = tab.GetLastReload(self)
 
-	if not self:GetFirstReload() and not last then
+	if not tab.GetFirstReload(self) and not last then
 		local amount = math.min(self:Ammo1(), 1) -- Can make this a var at a later point
-
 		self:GetOwner():RemoveAmmo(amount, self:GetPrimaryAmmoType())
 		self:SetClip1(self:Clip1() + amount)
 	end
 
-	self:SetFirstReload(false)
-	self:SetLastReload(false)
+	tab.SetFirstReload(self, false)
+	tab.SetLastReload(self, false)
 
 	if not last then
 		local should = (self:Clip1() < self:GetMaxClip1()) and self:Ammo1() > 0
-
-		self:SetFinishReload(self:SetWeaponAnim(should and ACT_VM_RELOAD or ACT_SHOTGUN_RELOAD_FINISH))
+		tab.SetFinishReload(self, tab.SetWeaponAnim(self, tab, should and ACT_VM_RELOAD or ACT_SHOTGUN_RELOAD_FINISH))
 
 		if not should then
-			self:SetLastReload(true)
+			tab.SetLastReload(self, true)
 		end
 	end
 end
 
-function SWEP:AbortReload()
-	self:SetFirstReload(false)
-	self:SetLastReload(false)
-
-	BaseClass.AbortReload(self)
+function SWEP:AbortReload(tab)
+	tab.SetFirstReload(self, false)
+	tab.SetLastReload(self, false)
+	BaseClass.AbortReload(self, tab)
 end

@@ -65,7 +65,7 @@ SWEP.SightsAng = Vector( 0, 0, 0 )
 SWEP.RunSightsPos = Vector( 1.4946, 0, -0.5 ) -- Applied while sprinting
 SWEP.RunSightsAng = Vector( -20.1104, 35.1164, -12.959 )
 
-function SWEP:FireWeapon()
+function SWEP:FireWeapon(tab)
 	if SERVER then
 		local owner = self:GetOwner()
 		local ang = owner:GetAimVector():Angle()
@@ -79,5 +79,5 @@ function SWEP:FireWeapon()
 		ent:Activate()
 	end
 
-	self:AddRecoil()
+	tab.AddRecoil(self, tab)
 end

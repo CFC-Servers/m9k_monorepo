@@ -70,26 +70,27 @@ function SWEP:AddViewModelOffset(fraction, pos, ang, offsetPos, offsetAng)
 end
 
 function SWEP:GetViewModelPosition(pos, ang)
-	local aim = self:GetAimState()
-	local run = self:GetRunState()
+	local tab = self:GetTable()
+	local aim = tab.GetAimState(self)
+	local run = tab.GetRunState(self)
 
 	-- Done this way so that sight and sprint offsets are separate rather than additive
 	local idle = 1 - math.min(aim + run, 1)
-
-	self:AddViewModelOffset(aim, pos, ang, self.SightsPos, self.SightsAng)
-	self:AddViewModelOffset(run, pos, ang, self.RunSightsPos, self.RunSightsAng)
-	self:AddViewModelOffset(idle, pos, ang, self.CustomIdlePos, self.CustomIdleAng)
+	tab.AddViewModelOffset(self, aim, pos, ang, tab.SightsPos, tab.SightsAng)
+	tab.AddViewModelOffset(self, run, pos, ang, tab.RunSightsPos, tab.RunSightsAng)
+	tab.AddViewModelOffset(self, idle, pos, ang, tab.CustomIdlePos, tab.CustomIdleAng)
 
 	local state = Lerp(aim, 1, 0.25)
-
-	self.SwayScale = state
-	self.BobScale = state
+	tab.SwayScale = state
+	tab.BobScale = state
 
 	return pos, ang
 end
 
 function SWEP:DoDrawCrosshair()
-	if self:IsReloading() or (self:GetRunning() and not self.CanShootWhileRunning) then
+	local tab = self:GetTable()
+
+	if tab.IsReloading(self, tab) or (tab.GetRunning(self) and not tab.CanShootWhileRunning) then
 		return true
 	end
 end

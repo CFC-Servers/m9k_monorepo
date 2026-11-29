@@ -97,7 +97,7 @@ function SWEP:ClassifyTrace(tr)
 	end
 end
 
-function SWEP:GetMeleeTrace(range, hull)
+function SWEP:GetMeleeTrace(tab, range, hull)
 	local ply = self:GetOwner()
 	local pos = ply:M9K_GetShootPos()
 
@@ -129,27 +129,26 @@ end
 
 local phys_pushscale = GetConVar("phys_pushscale")
 
-function SWEP:HandleAttack()
-	local delay = self:GetAttackDelay()
+function SWEP:HandleAttack(tab)
+	local delay = tab.GetAttackDelay(self)
 	local ct = CurTime()
 
 	if delay > 0 and delay <= ct then
-		local data = self.AttackData[self:GetAttackIndex()]
+		local data = tab.AttackData[tab.GetAttackIndex(self)]
 
 		-- Attack window has ended, reset
 		if delay + data.Window <= ct then
-			self:SetAttackDelay(0)
-
+			tab.SetAttackDelay(self, 0)
 			return
 		end
 
-		local tr, line = self:GetMeleeTrace(data.Range, data.Hull)
+		local tr, line = tab.GetMeleeTrace(self, tab, data.Range, data.Hull)
 
 		if not tr.Hit then
 			return
 		end
 
-		self:SetAttackDelay(0)
+		tab.SetAttackDelay(self, 0)
 
 		local damage = data.Damage * math.Rand(0.98, 1.02)
 
@@ -198,15 +197,16 @@ function SWEP:HandleAttack()
 end
 
 function SWEP:Think()
-	self:HandleAttack()
+	local tab = self:GetTable()
+	tab.HandleAttack(self, tab)
 end
 
-function SWEP:StartAttack(index, sequence, delay)
+function SWEP:StartAttack(tab, index, sequence, delay)
 	if self:GetNextPrimaryFire() > CurTime() then
 		return
 	end
 
-	local data = self.AttackData[index]
+	local data = tab.AttackData[index]
 	local ply = self:GetOwner()
 	local vm = ply:GetViewModel()
 
@@ -223,7 +223,9 @@ function SWEP:StartAttack(index, sequence, delay)
 end
 
 function SWEP:Throw(class, snd)
-	if self:GetNextPrimaryFire() > CurTime() then return end
+	if self:GetNextPrimaryFire() > CurTime() then
+		return
+	end
 
 	local ply = self:GetOwner()
 	ply:SetAnimation(PLAYER_ATTACK1)
@@ -245,11 +247,9 @@ function SWEP:Throw(class, snd)
 		phys:AddAngleVelocity(Vector(0, 500, 0))
 
 		timer.Simple(0, function()
-			if not self:IsValid() or not ply:IsValid() then
-				return
+			if self:IsValid() and ply:IsValid() then
+				ply:StripWeapon(self:GetClass())
 			end
-
-			ply:StripWeapon(self:GetClass())
 		end)
 	end
 end

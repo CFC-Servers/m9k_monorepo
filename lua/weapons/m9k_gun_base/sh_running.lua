@@ -11,21 +11,20 @@ local function isRunning(self)
 	return ply:IsSprinting() and ply:KeyDown(SPRINT_MASK)
 end
 
-function SWEP:UpdateRunning()
+function SWEP:UpdateRunning(tab)
 	local running = isRunning(self)
 
-	if running ~= self:GetRunning() then
-		self[running and "StartRunning" or "StopRunning"](self)
+	if running ~= tab.GetRunning(self) then
+		self[running and "StartRunning" or "StopRunning"](self, tab)
+		tab.SetRunning(self, running)
 	end
-
-	self:SetRunning(running)
 end
 
-function SWEP:StartRunning()
+function SWEP:StartRunning(tab)
 end
 
-function SWEP:StopRunning()
-	if not self.CanShootWhileRunning then
-		self:SetNextPrimaryFire(CurTime() + self.IronSightTime + 0.05)
+function SWEP:StopRunning(tab)
+	if not tab.CanShootWhileRunning then
+		self:SetNextPrimaryFire(CurTime() + tab.IronSightTime + 0.05)
 	end
 end

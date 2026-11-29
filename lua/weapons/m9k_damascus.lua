@@ -48,8 +48,7 @@ function SWEP:SetupDataTables()
 end
 
 function SWEP:PrimaryAttack()
-	local sequence = self:GetAltSlash() and "midslash2" or "midslash1"
-
-	self:StartAttack(1, sequence, 0.4)
-	self:SetAltSlash(not self:GetAltSlash())
+	local tab = self:GetTable()
+	tab.StartAttack(self, tab, 1, tab.GetAltSlash(self) and "midslash2" or "midslash1", 0.4)
+	tab.SetAltSlash(self, not tab.GetAltSlash(self))
 end

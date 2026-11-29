@@ -1,35 +1,37 @@
 AddCSLuaFile()
 
-function SWEP:ToggleFiremode()
-	local automatic = not self:GetAutomatic()
-	self:SetAutomatic(automatic)
+function SWEP:ToggleFiremode(tab)
+	local automatic = not tab.GetAutomatic(self)
+	tab.SetAutomatic(self, automatic)
 
 	if SERVER then
 		self:GetOwner():PrintMessage(HUD_PRINTTALK, automatic and "Automatic selected." or "Semi-automatic selected.")
 	end
 
-	self:SetNextAction(CurTime() + 0.2)
+	tab.SetNextAction(self, CurTime() + 0.2)
 	self:EmitSound("Weapon_AR2.Empty")
 end
 
-function SWEP:ToggleSilencer()
-	local silenced = not self:GetSilencer()
-	self:SetSilencer(silenced)
-	self:SetNextAction(self:SetWeaponAnim(silenced and ACT_VM_ATTACH_SILENCER or ACT_VM_DETACH_SILENCER))
+function SWEP:ToggleSilencer(tab)
+	local silenced = not tab.GetSilencer(self)
+	tab.SetSilencer(self, silenced)
+	tab.SetNextAction(self, tab.SetWeaponAnim(self, tab, silenced and ACT_VM_ATTACH_SILENCER or ACT_VM_DETACH_SILENCER))
 end
 
-function SWEP:UpdateModes()
-	if self:GetNextAction() > CurTime() then return end
+function SWEP:UpdateModes(tab)
+	if tab.GetNextAction(self) > CurTime() then
+		return
+	end
 
 	local ply = self:GetOwner()
 
 	if ply:KeyDown(IN_USE) then
-		if self.SelectiveFire and ply:KeyPressed(IN_RELOAD) then
-			self:ToggleFiremode()
+		if tab.SelectiveFire and ply:KeyPressed(IN_RELOAD) then
+			tab.ToggleFiremode(self, tab)
 		end
 
-		if self.CanBeSilenced and ply:KeyPressed(IN_ATTACK2) then
-			self:ToggleSilencer()
+		if tab.CanBeSilenced and ply:KeyPressed(IN_ATTACK2) then
+			tab.ToggleSilencer(self, tab)
 		end
 	end
 end

@@ -1,25 +1,23 @@
 AddCSLuaFile()
 
-function SWEP:AddRecoil()
-	local pitch = util.SharedRandom("m9k_recoil_pitch", -self.Primary.KickDown, -self.Primary.KickUp * self.KickUpMultiplier)
-	local yaw = util.SharedRandom("m9k_recoil_yaw", -self.Primary.KickHorizontal, self.Primary.KickHorizontal)
+function SWEP:AddRecoil(tab)
+	local pitch = util.SharedRandom("m9k_recoil_pitch", -tab.Primary.KickDown, -tab.Primary.KickUp * tab.KickUpMultiplier)
+	local yaw = util.SharedRandom("m9k_recoil_yaw", -tab.Primary.KickHorizontal, tab.Primary.KickHorizontal)
 
 	-- Ironsight code here
-
-	local recoil = self:GetActiveRecoil() + Angle(pitch, yaw, 0)
+	local recoil = tab.GetActiveRecoil(self) + Angle(pitch, yaw, 0)
 	recoil:Normalize()
 
-	self:SetActiveRecoil(recoil)
+	tab.SetActiveRecoil(self, recoil)
 end
 
-function SWEP:UpdateRecoil()
-	local decay = math.exp(-self.RecoilKickSpeed * FrameTime())
-	local oldRecoil = self:GetActiveRecoil()
+function SWEP:UpdateRecoil(tab)
+	local decay = math.exp(-tab.RecoilKickSpeed * FrameTime())
+	local oldRecoil = tab.GetActiveRecoil(self)
 	oldRecoil:Normalize()
 
 	local newRecoil = oldRecoil * decay
-
-	self:SetActiveRecoil(newRecoil)
+	tab.SetActiveRecoil(self, newRecoil)
 
 	oldRecoil:Sub(newRecoil)
 

@@ -64,8 +64,7 @@ function SWEP:ShouldAimState()
 	return false
 end
 
-function SWEP:SetWeaponAnim(act)
+function SWEP:SetWeaponAnim(tab, act)
 	if act == ACT_VM_IDLE then return end
-
-	return BaseClass.SetWeaponAnim(self, act)
+	return BaseClass.SetWeaponAnim(self, tab, act)
 end

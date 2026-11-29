@@ -2,54 +2,51 @@ AddCSLuaFile()
 
 local cvar_WeaponStrip = GetConVar("M9KWeaponStrip")
 
-function SWEP:IsReloading()
-	return self:GetFinishReload() ~= 0
+function SWEP:IsReloading(tab)
+	return tab.GetFinishReload(self) ~= 0
 end
 
-function SWEP:CheckAmmo()
-	self:SetCheckAmmo(0)
+function SWEP:CheckAmmo(tab)
+	tab.SetCheckAmmo(self, 0)
 
-	if self:Clip1() > 0 then return end
+	if self:Clip1() > 0 then
+		return
+	end
 
 	if self:Ammo1() > 0 then
-		self:StartReload()
-
+		tab.StartReload(self, tab)
 		return
 	end
 
 	-- No ammo
-	if cvar_WeaponStrip:GetBool() and SERVER then
+	if SERVER and cvar_WeaponStrip:GetBool() then
 		local ply = self:GetOwner()
 
 		timer.Simple(0, function()
-			if not self:IsValid() or not ply:IsValid() then
-				return
+			if self:IsValid() and ply:IsValid() then
+				ply:StripWeapon(self:GetClass())
 			end
-
-			ply:StripWeapon(self:GetClass())
 		end)
 	end
 end
 
-function SWEP:CanReload()
-	if self:IsReloading() then return false end
+function SWEP:CanReload(tab)
+	if tab.IsReloading(self, tab) then return false end
 	if self:Clip1() >= self:GetMaxClip1() then return false end
 	if self:Ammo1() == 0 then return false end
 
 	return true
 end
 
-function SWEP:StartReload()
-	if not self:CanReload() then return end
-
-	local silenced = self:GetSilencer()
+function SWEP:StartReload(tab)
+	if not tab.CanReload(self, tab) then return end
 
 	self:GetOwner():SetAnimation(PLAYER_RELOAD)
-	self:SetFinishReload(self:SetWeaponAnim(silenced and ACT_VM_RELOAD_SILENCED or ACT_VM_RELOAD))
+	self:SetFinishReload(tab.SetWeaponAnim(self, tab, tab.GetSilencer(self) and ACT_VM_RELOAD_SILENCED or ACT_VM_RELOAD))
 end
 
-function SWEP:FinishReload()
-	self:SetFinishReload(0)
+function SWEP:FinishReload(tab)
+	tab.SetFinishReload(self, 0)
 
 	local clip = self:Clip1()
 	local amount = math.min(self:GetMaxClip1() - clip, self:Ammo1())
@@ -58,23 +55,23 @@ function SWEP:FinishReload()
 	self:SetClip1(clip + amount)
 end
 
-function SWEP:UpdateReload()
-	local finish = self:GetFinishReload()
+function SWEP:UpdateReload(tab)
+	local finish = tab.GetFinishReload(self)
 
 	if finish > 0 and finish <= CurTime() then
-		self:FinishReload()
+		tab.FinishReload(self, tab)
 	end
 
-	local check = self:GetCheckAmmo()
+	local check = tab.GetCheckAmmo(self)
 
 	if check > 0 and check <= CurTime() then
-		self:CheckAmmo()
+		tab.CheckAmmo(self, tab)
 	end
 end
 
 -- Hard abort, used for SWEP:Holster()
-function SWEP:AbortReload()
-	self:SetFinishReload(0)
+function SWEP:AbortReload(tab)
+	tab.SetFinishReload(self, 0)
 end
 
 -- Since this has input checks, use StartReload if you want to reload from code
@@ -86,5 +83,6 @@ function SWEP:Reload()
 		return
 	end
 
-	self:StartReload()
+	local tab = self:GetTable()
+	tab.StartReload(self, tab)
 end

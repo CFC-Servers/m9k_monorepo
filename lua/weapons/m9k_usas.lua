@@ -67,17 +67,17 @@ SWEP.RunSightsPos = Vector( -1.0328, 0, 0 ) -- Applied while sprinting
 SWEP.RunSightsAng =  Vector( -15.2146, -36.522, 10 )
 
 -- What a mess of a model
-function SWEP:SetWeaponAnim(act)
-	if self:IsReloading() and act == ACT_VM_IDLE then
+function SWEP:SetWeaponAnim(tab, act)
+	if tab.IsReloading(self, tab) and act == ACT_VM_IDLE then
 		act = ACT_SHOTGUN_RELOAD_FINISH
 	end
 
 	if act == ACT_VM_RELOAD then
-		BaseClass.SetWeaponAnim(self, ACT_SHOTGUN_RELOAD_START)
+		BaseClass.SetWeaponAnim(self, tab, ACT_SHOTGUN_RELOAD_START)
 		self:SetNextIdle(CurTime() + 0.8)
 
 		return CurTime() + 0.9
 	end
 
-	return BaseClass.SetWeaponAnim(self, act)
+	return BaseClass.SetWeaponAnim(self, tab, act)
 end

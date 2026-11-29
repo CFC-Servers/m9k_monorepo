@@ -73,11 +73,9 @@ function SWEP:PrimaryAttack()
 
 		if self:Ammo1() == 0 then
 			timer.Simple(0, function()
-				if not self:IsValid() or not ply:IsValid() then
-					return
+				if self:IsValid() and ply:IsValid() then
+					ply:StripWeapon(self:GetClass())
 				end
-
-				ply:StripWeapon(self:GetClass())
 			end)
 		end
 	end

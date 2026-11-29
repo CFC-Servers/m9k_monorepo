@@ -31,7 +31,6 @@ end
 
 function SWEP:SetupDataTables()
 	self:NetworkVar("Bool", "Roll")
-
 	self:NetworkVar("Float", "ThrowTime")
 	self:NetworkVar("Float", "ReloadTime")
 end
@@ -51,24 +50,26 @@ function SWEP:Holster()
 	return true
 end
 
-function SWEP:PrimeThrow(roll)
-	if self:GetThrowTime() ~= 0 or self:GetReloadTime() ~= 0 then
+function SWEP:PrimeThrow(tab, roll)
+	if tab.GetThrowTime(self) ~= 0 or tab.GetReloadTime(self) ~= 0 then
 		return
 	end
 
 	self:SetHoldType("grenade")
 	self:SendWeaponAnim(ACT_VM_PULLPIN)
 
-	self:SetRoll(roll)
-	self:SetThrowTime(CurTime() + self:SequenceDuration())
+	tab.SetRoll(self, roll)
+	tab.SetThrowTime(self, CurTime() + self:SequenceDuration())
 end
 
 function SWEP:PrimaryAttack()
-	self:PrimeThrow(false)
+	local tab = self:GetTable()
+	tab.PrimeThrow(self, tab, false)
 end
 
 function SWEP:SecondaryAttack()
-	self:PrimeThrow(true)
+	local tab = self:GetTable()
+	tab.PrimeThrow(self, tab, true)
 end
 
 function SWEP:Throw()
@@ -113,26 +114,25 @@ function SWEP:Throw()
 	self:SetReloadTime(CurTime() + 0.7)
 end
 
-function SWEP:FinishReload()
+function SWEP:FinishReload(tab)
 	self:SetHoldType("normal")
-	self:SetReloadTime(0)
+	tab.SetReloadTime(self, 0)
 
 	if self:Ammo1() == 0 then
 		if SERVER then
 			local ply = self:GetOwner()
 
 			timer.Simple(0, function()
-				if not self:IsValid() or not ply:IsValid() then
-					return
+				if self:IsValid() and ply:IsValid() then
+					ply:StripWeapon(self:GetClass())
 				end
-
-				ply:StripWeapon(self:GetClass())
 			end)
 		end
 	else
+		local next_fire = CurTime() + self:SequenceDuration()
 		self:SendWeaponAnim(ACT_VM_DRAW)
-		self:SetNextPrimaryFire(CurTime() + self:SequenceDuration())
-		self:SetNextSecondaryFire(CurTime() + self:SequenceDuration())
+		self:SetNextPrimaryFire(next_fire)
+		self:SetNextSecondaryFire(next_fire)
 	end
 end
 
@@ -141,17 +141,18 @@ function SWEP:Think()
 		return
 	end
 
+	local tab = self:GetTable()
 	local ply = self:GetOwner()
-	local throw = self:GetThrowTime()
-	local reload = self:GetReloadTime()
-	local key = self:GetRoll() and IN_ATTACK2 or IN_ATTACK
+	local throw = tab.GetThrowTime(self)
+	local reload = tab.GetReloadTime(self)
+	local key = tab.GetRoll(self) and IN_ATTACK2 or IN_ATTACK
 
 	if throw > 0 and throw <= CurTime() and not ply:KeyDown(key) then
-		self:Throw()
+		tab.Throw(self)
 	end
 
 	if reload > 0 and reload <= CurTime() then
-		self:FinishReload()
+		tab.FinishReload(self, tab)
 	end
 end
 

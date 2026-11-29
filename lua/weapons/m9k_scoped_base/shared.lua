@@ -66,71 +66,70 @@ SWEP.ReticleScale = 0.5
 
 function SWEP:SetupDataTables()
 	BaseClass.SetupDataTables(self)
-
 	self:NetworkVar("Float", "LastFire")
 end
 
 function SWEP:Deploy()
 	self:SetLastFire(0)
-
 	return BaseClass.Deploy(self)
 end
 
-function SWEP:FireWeapon()
-	BaseClass.FireWeapon(self)
-
-	self:SetLastFire(CurTime())
+function SWEP:FireWeapon(tab)
+	BaseClass.FireWeapon(self, tab)
+	tab.SetLastFire(self, CurTime())
 end
 
-function SWEP:IsBolting()
-	if not self.BoltAction then return false end
+function SWEP:IsBolting(tab)
+	if not tab.BoltAction then return false end
 
-	local timeSince = CurTime() - self:GetLastFire()
-	local delay = 1 / (self.Primary.RPM / 60)
+	local timeSince = CurTime() - tab.GetLastFire(self)
+	local delay = 1 / (tab.Primary.RPM / 60)
 
 	-- You'll be able to fire 0.05 seconds after finishing scoping back in
-	return timeSince > 0.2 and timeSince < delay - (self.IronSightTime + 0.05)
+	return timeSince > 0.2 and timeSince < delay - (tab.IronSightTime + 0.05)
 end
 
-function SWEP:ShouldAimState()
-	if self:IsBolting() then return false end
-	if self:IsReloading() then return false end
+function SWEP:ShouldAimState(tab)
+	if tab.IsBolting(self, tab) then return false end
+	if tab.IsReloading(self, tab) then return false end
 
-	return BaseClass.ShouldAimState(self)
+	return BaseClass.ShouldAimState(self, tab)
 end
 
 if SERVER then
 	return
 end
 
-function SWEP:InScope()
-	return self:ShouldAimState()
+function SWEP:InScope(tab)
+	return tab.ShouldAimState(self, tab)
 end
 
 function SWEP:PreDrawViewModel(vm, ply, weapon, flags)
-	if self:InScope() then
+	local tab = self:GetTable()
+
+	if tab.InScope(self, tab) then
 		return true
 	end
 
 	return BaseClass.PreDrawViewModel(self, vm, ply, weapon, flags)
 end
 
-function SWEP:DrawScope(texture)
+function SWEP:DrawScope(tab, texture)
 	local scrW = ScrW()
 	local scrH = ScrH()
 
-	local size = (scrH + 1) * self.ScopeScale
+	local size = (scrH + 1) * tab.ScopeScale
 
 	surface.SetTexture(texture)
 	surface.DrawTexturedRect(scrW * 0.5 - size, scrH * 0.5 - size, size * 2, size * 2)
 end
 
-function SWEP:DrawReticle(texture1, texture2)
+function SWEP:DrawReticle(tab, texture1, texture2)
 	local scrW = ScrW()
 	local scrH = ScrH()
 
 	-- No idea what this magic number is
-	local divider = 1.7579 / self.ReticleScale
+	local divider = 1.7579 / tab.ReticleScale
 	local size = scrH / divider / 2
 	local x = (scrW * 0.5) - size
 	local y = (scrH * 0.5) - size
@@ -157,40 +156,47 @@ local aimpoint = surface.GetTextureID("scope/aimpoint")
 local rocketscope = surface.GetTextureID("scope/rocketscope")
 
 function SWEP:DrawHUD()
-	if self:GetOwner():InVehicle() or not self:InScope() then
+	if self:GetOwner():InVehicle() then
+		return
+	end
+
+	local tab = self:GetTable()
+
+	if not tab.InScope(self, tab) then
 		return
 	end
 
 	-- Everyone uses the same draw color
 	surface.SetDrawColor(0, 0, 0, 255)
-
-	local secondary = self.Secondary
+	local secondary = tab.Secondary
 
 	if secondary.UseACOG then
-		self:DrawScope(gdcw_closedsight)
-		self:DrawReticle(gdcw_acogchevron, gdcw_acogcross)
+		tab.DrawScope(self, tab, gdcw_closedsight)
+		tab.DrawReticle(self, tab, gdcw_acogchevron, gdcw_acogcross)
 	elseif secondary.UseMilDot then
-		self:DrawScope(gdcw_scopesight)
+		tab.DrawScope(self, tab, gdcw_scopesight)
 	elseif secondary.UseSVD then
-		self:DrawScope(gdcw_svdsight)
+		tab.DrawScope(self, tab, gdcw_svdsight)
 	elseif secondary.UseParabolic then
-		self:DrawScope(gdcw_parabolicsight)
+		tab.DrawScope(self, tab, gdcw_parabolicsight)
 	elseif secondary.UseElcan then
-		self:DrawReticle(gdcw_elcanreticle)
-		self:DrawScope(gdcw_elcansight)
+		tab.DrawReticle(self, tab, gdcw_elcanreticle)
+		tab.DrawScope(self, tab, gdcw_elcansight)
 	elseif secondary.UseGreenDuplex then
-		self:DrawReticle(gdcw_nvgilluminatedduplex)
-		self:DrawScope(gdcw_closedsight)
+		tab.DrawReticle(self, tab, gdcw_nvgilluminatedduplex)
+		tab.DrawScope(self, tab, gdcw_closedsight)
 	elseif secondary.UseAimpoint then
-		self:DrawReticle(aimpoint)
-		self:DrawScope(gdcw_closedsight)
+		tab.DrawReticle(self, tab, aimpoint)
+		tab.DrawScope(self, tab, gdcw_closedsight)
 	elseif secondary.UseMatador then
-		self:DrawScope(rocketscope)
+		tab.DrawScope(self, tab, rocketscope)
 	end
 end
 
 function SWEP:DoDrawCrosshair(x, y)
-	if self:InScope() then
+	local tab = self:GetTable()
+
+	if tab.InScope(self, tab) then
 		return true
 	end
 

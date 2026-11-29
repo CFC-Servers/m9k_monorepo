@@ -49,9 +49,11 @@ function SWEP:Deploy()
 end
 
 function SWEP:PrimaryAttack()
-	self:StartAttack(1, "stab", 0.8)
+	local tab = self:GetTable()
+	tab.StartAttack(self, tab, 1, "stab", 0.8)
 end
 
 function SWEP:SecondaryAttack()
-	self:Throw("m9k_thrown_knife", "Weapon_Knife.Slash")
+	local tab = self:GetTable()
+	tab.Throw(self, "m9k_thrown_knife", "Weapon_Knife.Slash")
 end

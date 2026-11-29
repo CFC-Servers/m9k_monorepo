@@ -3,17 +3,16 @@ AddCSLuaFile()
 local cvar_DamageMultiplier = GetConVar("M9KDamageMultiplier")
 local cvar_EngineSpread = GetConVar("m9k_enginespread") -- Created in bobs_gun_base
 
-function SWEP:FireEffects()
-	local silenced = self:GetSilencer()
-
+function SWEP:FireEffects(tab)
 	self:GetOwner():SetAnimation(PLAYER_ATTACK1)
 
-	self:EmitSound(silenced and self.Primary.SilencedSound or self.Primary.Sound)
-	self:SetWeaponAnim(silenced and ACT_VM_PRIMARYATTACK_SILENCED or ACT_VM_PRIMARYATTACK)
+	local silenced = tab.GetSilencer(self)
+	self:EmitSound(silenced and tab.Primary.SilencedSound or tab.Primary.Sound)
+	tab.SetWeaponAnim(self, tab, silenced and ACT_VM_PRIMARYATTACK_SILENCED or ACT_VM_PRIMARYATTACK)
 end
 
-function SWEP:GetDamage()
-	return self.Primary.Damage * cvar_DamageMultiplier:GetFloat() * util.SharedRandom("m9k_damage", 0.95, 1.05)
+function SWEP:GetDamage(tab)
+	return tab.Primary.Damage * cvar_DamageMultiplier:GetFloat() * util.SharedRandom("m9k_damage", 0.95, 1.05)
 end
 
 local shotBiasMin = GetConVar( "ai_shot_bias_min" ):GetFloat()
@@ -67,22 +66,24 @@ local function getSpread(gun, dir, aimcone)
 	return right
 end
 
-function SWEP:GetAimCone()
-	return Lerp(self:GetAimState(), self.Primary.SpreadHip, self.Primary.SpreadIronSights)
+function SWEP:GetAimCone(tab)
+	return Lerp(tab.GetAimState(self), tab.Primary.SpreadHip, tab.Primary.SpreadIronSights)
 end
 
-function SWEP:GetSpread()
+function SWEP:GetSpread(tab)
 	local owner = self:GetOwner()
-	local aimcone = self:GetAimCone()
+	local aimcone = tab.GetAimCone(self, tab)
 
 	if owner:IsNPC() then
 		-- NPC's handle spread through WEAPON:GetNPCBulletSpread()
 		return owner:GetAimVector(), vector_origin
 	end
 
-	local dir = (owner:GetAimVector():Angle() + owner:GetViewPunchAngles()):Forward()
+	local dir = owner:GetAimVector():Angle()
+	dir:Add(owner:GetViewPunchAngles())
+	dir = dir:Forward()
 
-	if cvar_EngineSpread:GetBool() or self.Primary.NumShots > 1 then
+	if cvar_EngineSpread:GetBool() or tab.Primary.NumShots > 1 then
 		return dir, Vector(aimcone, aimcone)
 	else
 		return getSpread(self, dir, aimcone), vector_origin
@@ -94,43 +95,43 @@ function SWEP:GetShootPos()
 	return owner:IsPlayer() and owner:M9K_GetShootPos() or owner:GetShootPos()
 end
 
-function SWEP:ModifyBullet(bullet)
+function SWEP:ModifyBullet(tab, bullet)
 end
 
-function SWEP:FireWeapon()
-	local dir, spread = self:GetSpread()
-	local damage = self:GetDamage()
+function SWEP:FireWeapon(tab)
+	local dir, spread = tab.GetSpread(self, tab)
+	local damage = tab.GetDamage(self, tab)
 	local owner = self:GetOwner()
 
 	local bullet = {
 		Inflictor = self,
-		Num = self.Primary.NumShots,
-		Src = self:GetShootPos(),
+		Num = tab.Primary.NumShots,
+		Src = tab.GetShootPos(self),
 		Dir = dir,
 		Spread = spread,
 		Tracer = 3,
-		TracerName = self.Tracer or "Tracer",
+		TracerName = tab.Tracer or "Tracer",
 		Force = damage * 0.25, -- There's better ways to calc this
 		Damage = damage,
 		Callback = function(attacker, tr, dmg)
-			self:QueueBulletCallback(0, attacker, tr, dmg)
+			tab.QueueBulletCallback(self, tab, 0, attacker, tr, dmg)
 		end
 	}
 
-	self:ModifyBullet(bullet)
+	tab.ModifyBullet(self, tab, bullet)
 	owner:FireBullets(bullet)
 
 	-- Queue-based callback handler to prevent issues with NumShots > 1
-	local callbacks = self.PendingBulletCallbacks
+	local callbacks = tab.PendingBulletCallbacks
 	local i = 0
 
 	while i < #callbacks do
 		i = i + 1
 
 		local callback = callbacks[i]
-		self:HandleBulletCallback(callback[1], callback[2], callback[3], callback[4])
+		tab.HandleBulletCallback(self, tab, callback[1], callback[2], callback[3], callback[4])
 	end
 
-	self.PendingBulletCallbacks = {}
-	self:AddRecoil()
+	tab.PendingBulletCallbacks = {}
+	tab.AddRecoil(self, tab)
 end

@@ -47,13 +47,13 @@ local easyPenMaterials = {
 	[MAT_ALIENFLESH] = true
 }
 
-function SWEP:BulletPenetration(iteration, attacker, tr, damage)
+function SWEP:BulletPenetration(tab, iteration, attacker, tr, damage)
 	-- func_breakable already has this built-in, prevents bullets from doubling up
 	if (tr.Entity:IsValid() and tr.Entity:GetClass() == "func_breakable") then
 		return false
 	end
 
-	local depth = penetrationDepth[self.Primary.Ammo] or 5
+	local depth = penetrationDepth[tab.Primary.Ammo] or 5
 
 	if easyPenMaterials[tr.MatType] then
 		depth = depth * 2
@@ -92,7 +92,7 @@ function SWEP:BulletPenetration(iteration, attacker, tr, damage)
 		Damage = damage,
 		IgnoreEntity = tr.Entity:IsPlayer() and tr.Entity or nil,
 		Callback = function(attacker_, tr_, dmg_)
-			self:QueueBulletCallback(iteration, attacker_, tr_, dmg_)
+			tab.QueueBulletCallback(self, tab, iteration, attacker_, tr_, dmg_)
 		end
 	})
 
@@ -128,8 +128,8 @@ local function sharedRandomChance(name, percentage, seed)
 	return percentage >= util.SharedRandom(name, 0, 100, seed)
 end
 
-function SWEP:BulletRicochet(iteration, attacker, tr, damage)
-	if ricochetBlacklist[self.Primary.Ammo] or not sharedRandomChance("m9k_ricochet", 40) then return false end
+function SWEP:BulletRicochet(tab, iteration, attacker, tr, damage)
+	if ricochetBlacklist[tab.Primary.Ammo] or not sharedRandomChance("m9k_ricochet", 40) then return false end
 
 	if tr.MatType ~= MAT_METAL then
 		-- None of this other code makes sense so I'm just leaving it
@@ -165,29 +165,29 @@ function SWEP:BulletRicochet(iteration, attacker, tr, damage)
 		Damage = damage,
 		IgnoreEntity = tr.Entity,
 		Callback = function(attacker_, tr_, dmg_)
-			self:QueueBulletCallback(iteration, attacker_, tr_, dmg_)
+			tab.QueueBulletCallback(self, tab, iteration, attacker_, tr_, dmg_)
 		end
 	})
 
 	return true
 end
 
-function SWEP:HandleBulletCallback(iteration, attacker, tr, damage)
+function SWEP:HandleBulletCallback(tab, iteration, attacker, tr, damage)
 	iteration = iteration + 1
 
-	if iteration > (maxIterations[self.Primary.Ammo] or 14) then
+	if iteration > (maxIterations[tab.Primary.Ammo] or 14) then
 		return
 	end
 
-	if not cvar_DisablePenetration:GetBool() and self:BulletPenetration(iteration, attacker, tr, damage) then
+	if not cvar_DisablePenetration:GetBool() and tab.BulletPenetration(self, tab, iteration, attacker, tr, damage) then
 		return
 	end
 
 	if not cvar_DisableRicochet:GetBool() then
-		self:BulletRicochet(iteration, attacker, tr, damage)
+		tab.BulletRicochet(self, tab, iteration, attacker, tr, damage)
 	end
 end
 
-function SWEP:QueueBulletCallback(iteration, attacker, tr, dmg)
-	table.insert(self.PendingBulletCallbacks, {iteration, attacker, tr, dmg:GetDamage()})
+function SWEP:QueueBulletCallback(tab, iteration, attacker, tr, dmg)
+	table.insert(tab.PendingBulletCallbacks, {iteration, attacker, tr, dmg:GetDamage()})
 end
