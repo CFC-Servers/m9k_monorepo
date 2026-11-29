@@ -230,6 +230,7 @@ function SWEP:Throw(class, snd)
 	ply:SetAnimation(PLAYER_ATTACK1)
 
 	self:EmitSound(snd)
+	self:SetNextPrimaryFire(math.huge)
 
 	if SERVER then
 		local ent = ents.Create(class)
