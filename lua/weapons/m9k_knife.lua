@@ -31,7 +31,7 @@ SWEP.BaseData = {
 	Sound = "weapons/blades/woosh.ogg",
 	StabSound = "weapons/blades/slash.ogg",
 	WallSound = "weapons/blades/hitwall.ogg",
-	Range = 55,
+	Range = 60,
 	Hull = 5
 }
 
