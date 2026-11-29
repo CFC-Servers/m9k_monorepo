@@ -1,57 +1,40 @@
--- Variables that are used on both client and server
-SWEP.Gun = "m9k_sticky_grenade" -- must be the name of your swep but NO CAPITALS!
+AddCSLuaFile()
+DEFINE_BASECLASS("m9k_nade_base")
 
-SWEP.Category                = "M9K Specialties"
-SWEP.Author                = ""
-SWEP.Contact                = ""
-SWEP.Purpose                = ""
-SWEP.Instructions                = ""
-SWEP.MuzzleAttachment            = "1"     -- Should be "1" for CSS models or "muzzle" for hl2 models
-SWEP.ShellEjectAttachment            = "2"     -- Should be "2" for CSS models or "1" for hl2 models
-SWEP.PrintName                = "Sticky Grenade"        -- Weapon name (Shown on HUD)
-SWEP.Slot                = 4
-SWEP.SlotPos                = 24
-SWEP.DrawAmmo                = true        -- Should draw the default HL2 ammo counter
-SWEP.DrawCrosshair            = false        -- set false if you want no crosshair
-SWEP.Weight                = 2
-SWEP.AutoSwitchTo            = true
-SWEP.AutoSwitchFrom            = true
-SWEP.HoldType                 = "grenade"
+SWEP.Base = "m9k_nade_base"
 
+if CLIENT then
+	SWEP.WepSelectIcon = surface.GetTextureID("vgui/hud/m9k_sticky_grenade")
+end
 
+-- Base info
+SWEP.PrintName = "Sticky Grenade"
+SWEP.Author = "TankNut"
 
-SWEP.ViewModelFOV            = 70
-SWEP.ViewModelFlip            = true
-SWEP.ViewModel                = "models/weapons/v_sticky_grenade.mdl"
-SWEP.WorldModel                = "models/weapons/w_sticky_grenade.mdl"
-SWEP.ShowWorldModel            = false
-SWEP.Base                = "bobs_nade_base" --just fixing some junk, trying to isolate a bug
-SWEP.Spawnable                = true
-SWEP.AdminSpawnable            = true
-SWEP.FiresUnderwater         = true
+SWEP.Category = "M9K Specialties"
 
-SWEP.Primary.Sound            = Sound("")
-SWEP.Primary.RPM                = 54        -- This is in Rounds Per Minute
-SWEP.Primary.ClipSize            = 1
-SWEP.Primary.DefaultClip        = 1
-SWEP.Primary.KickUp                = 0        -- Maximum up recoil (rise)
-SWEP.Primary.KickDown            = 0        -- Maximum down recoil (skeet)
-SWEP.Primary.KickHorizontal        = 0        -- Maximum up recoil (stock)
-SWEP.Primary.Automatic            = false        -- Automatic = true; Semi Auto = false
-SWEP.Primary.Ammo            = "StickyGrenade"
--- pistol, 357, smg1, ar2, buckshot, slam, SniperPenetratedRound, AirboatGun
--- Pistol, buckshot, and slam always ricochet. Use AirboatGun for a metal piercing shotgun slug
+SWEP.Spawnable = true
+SWEP.AdminOnly = false
 
-SWEP.Primary.Round             = "m9k_thrown_sticky_grenade"
+SWEP.Slot = 4
 
---  none of this matters for IEDs and other ent-tossing sweps, but here it is anyway
-SWEP.Secondary.IronFOV            = 0        -- How much you 'zoom' in. Less is more!
+-- Models
+SWEP.ViewModelFlip = true
+SWEP.ViewModelFOV = 70
 
-SWEP.Primary.NumShots    = 0        -- How many bullets to shoot per trigger pull
-SWEP.Primary.Damage        = 0    -- Base damage per bullet
-SWEP.Primary.SpreadHip        = 0    -- Define from-the-hip accuracy (1 is terrible, .0001 is exact)
-SWEP.Primary.SpreadIronSights = 0 -- Ironsight accuracy, should be the same for shotguns
+SWEP.ViewModel = Model("models/weapons/v_sticky_grenade.mdl")
+SWEP.WorldModel = Model("models/weapons/w_sticky_grenade.mdl")
 
-SWEP.WElements = {
-    ["mr blue"] = { type = "Model", model = "models/weapons/w_sticky_grenade.mdl", bone = "ValveBiped.Bip01_R_Hand", rel = "", pos = Vector(20.322, 2.828, -1.349), angle = Angle(180, -3.81, 5.743), size = Vector(1.376, 1.376, 1.376), color = Color(255, 255, 255, 255), surpresslightning = false, material = "", skin = 0, bodygroup = {} }
-}
+-- Stats
+SWEP.Primary.Ammo = "StickyGrenade"
+
+SWEP.GrenadeClass = "m9k_thrown_sticky_grenade"
+
+SWEP.HideWorldModel = true
+SWEP.WElements = {{
+	Model = Model("models/weapons/w_sticky_grenade.mdl"),
+	Bone = "ValveBiped.Bip01_R_Hand",
+	Pos = Vector(20.322, -2.828, -1.349),
+	Ang = Angle(180, -3.81, 5.743),
+	Scale = Vector(1.376, 1.376, 1.376)
+}}

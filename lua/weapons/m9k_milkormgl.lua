@@ -1,95 +1,79 @@
--- Variables that are used on both client and server
-SWEP.Gun = "m9k_milkormgl" -- must be the name of your swep but NO CAPITALS!
+AddCSLuaFile()
+DEFINE_BASECLASS("m9k_shotty_base")
 
-SWEP.Category               = "M9K Specialties"
-SWEP.Author                 = ""
-SWEP.Contact                = ""
-SWEP.Purpose                = ""
-SWEP.Instructions           = ""
-SWEP.MuzzleAttachment       = "1" -- Should be "1" for CSS models or "muzzle" for hl2 models
-SWEP.ShellEjectAttachment   = "2" -- Should be "2" for CSS models or "1" for hl2 models
-SWEP.PrintName              = "Milkor Mk1" -- Weapon name (Shown on HUD)
-SWEP.Slot                   = 4
-SWEP.SlotPos                = 30
-SWEP.DrawAmmo               = true -- Should draw the default HL2 ammo counter
-SWEP.DrawCrosshair          = true -- set false if you want no crosshair
-SWEP.Weight                 = 30
-SWEP.AutoSwitchTo           = true
-SWEP.AutoSwitchFrom         = true
-SWEP.HoldType               = "shotgun"
+SWEP.Base = "m9k_shotty_base"
 
-
-
-SWEP.ViewModelFOV           = 70
-SWEP.ViewModelFlip          = true
-SWEP.ViewModel              = "models/weapons/v_milkor_mgl1.mdl"
-SWEP.WorldModel             = "models/weapons/w_milkor_mgl1.mdl"
-SWEP.Base                   = "bobs_shotty_base"
-SWEP.Spawnable              = true
-SWEP.AdminSpawnable         = true
-SWEP.FiresUnderwater        = false
-
-SWEP.Primary.Sound          = "40mmGrenade.Single"
-SWEP.Primary.RPM            = 250 -- This is in Rounds Per Minute
-SWEP.Primary.ClipSize       = 6
-SWEP.Primary.DefaultClip    = 6
-SWEP.Primary.KickUp         = 1.5 -- Maximum up recoil (rise)
-SWEP.Primary.KickDown       = 0.5 -- Maximum down recoil (skeet)
-SWEP.Primary.KickHorizontal = 0.5 -- Maximum up recoil (stock)
-SWEP.Primary.Automatic      = false -- Automatic = true; Semi Auto = false
-SWEP.Primary.Ammo           = "40mmGrenade"
-
-SWEP.IronsightsBlowback = true -- Disabled the default activity and use the blowback system instead?
-SWEP.RecoilBack = 2.75 -- How much the gun kicks back in iron sights
-SWEP.Primary.Round = "m9k_milkor_nade"
-
-SWEP.Secondary.IronFOV      = 50 -- How much you 'zoom' in. Less is more!
-SWEP.ShellTime              = .5
-
-SWEP.Primary.NumShots       = 0 -- How many bullets to shoot per trigger pull
-SWEP.Primary.Damage         = 0 -- Base damage per bullet
-SWEP.Primary.SpreadHip         = 0 -- Define from-the-hip accuracy (1 is terrible, .0001 is exact)
-SWEP.Primary.SpreadIronSights   = 0 -- Ironsight accuracy, should be the same for shotguns
---none of this matters for IEDs and other ent-tossing sweps
-
-SWEP.SightsPos              = Vector( 2.722, -0.03, 1.79 )
-SWEP.SightsAng              = Vector( 0, 3.1, 0 )
-SWEP.RunSightsPos           = Vector( -3.444, -3.77, -0.329 )
-SWEP.RunSightsAng           = Vector( -5.738, -37.869, 0 )
-
-function SWEP:PrimaryAttack()
-    local owner = self:GetOwner()
-    if not IsValid( owner ) then return end
-
-    if self:CanPrimaryAttack() and ( not self:IsRunning() or self.CanShootWhileRunning ) then
-        self:FireRocket()
-        self:EmitSound( self.Primary.Sound )
-        self:TakePrimaryAmmo( 1 )
-        self:FireAnimation()
-        owner:SetAnimation( PLAYER_ATTACK1 )
-        owner:MuzzleFlash()
-        self:SetNextPrimaryFire( CurTime() + 1 / ( self.Primary.RPM / 60 ) )
-    end
-    self:CheckWeaponsAndAmmo()
+if CLIENT then
+	SWEP.WepSelectIcon = surface.GetTextureID("vgui/hud/m9k_ex41")
 end
-function SWEP:FireRocket()
-    local owner = self:GetOwner()
-    if not IsValid( owner ) then return end
 
-    local aim = owner:GetAimVector()
-    local side = aim:Cross( Vector( 0, 0, 1 ) )
-    local up = side:Cross( aim )
-    local pos = owner:M9K_GetShootPos() + side * 2 + up * -6
+-- Base info
+SWEP.PrintName = "Milkor Mk1"
+SWEP.Author = "TankNut"
 
-    if SERVER then
-        local rocket = ents.Create( self.Primary.Round )
-        if not rocket:IsValid() then return false end
-        rocket:SetAngles( aim:Angle() + Angle( 90, 0, 0 ) )
-        rocket:SetPos( pos )
-        rocket:SetOwner( owner )
-        rocket:Spawn()
-        rocket:Activate()
-    end
+SWEP.Category = "M9K Specialties"
 
-    self:AddRecoil()
+SWEP.Spawnable = true
+SWEP.AdminOnly = false
+
+SWEP.Slot = 4
+
+-- Models
+SWEP.ViewModelFlip = true
+SWEP.ViewModelFOV = 70
+
+SWEP.ViewModel = Model("models/weapons/v_milkor_mgl1.mdl")
+SWEP.WorldModel = Model("models/weapons/w_milkor_mgl1.mdl")
+
+SWEP.HoldType = "shotgun"
+
+-- Stats
+SWEP.Primary.Ammo = "40mmGrenade"
+SWEP.Primary.Automatic = false
+SWEP.Primary.ClipSize = 6
+SWEP.Primary.DefaultClip = 6
+
+SWEP.Primary.RPM = 250 -- Rounds Per Minute
+
+-- Recoil
+SWEP.Primary.KickUp = 1.5 -- Maximum up recoil (rise)
+SWEP.Primary.KickDown = 0.5 -- Maximum down recoil (skeet)
+SWEP.Primary.KickHorizontal = 0.5 -- Maximum side recoil (koolaid)
+
+-- Sounds
+SWEP.Primary.Sound = "40mmGrenade.Single" -- Sound played when firing
+
+-- Aiming
+SWEP.Secondary.IronFOV = 60 -- This sucks, it'll work but SWEP.Secondary.ScopeZoom is better
+
+-- Extra modes
+SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
+SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
+SWEP.ShellTime = 0.5 -- Overrides the time it takes to reload a shell
+
+-- Viewmodel offsets
+SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
+SWEP.CustomIdleAng = Vector(0, 0, 0)
+
+SWEP.SightsPos = Vector(0, 0, 1.2) -- Applied while aiming
+SWEP.SightsAng = Vector(0, 0, 0)
+
+SWEP.RunSightsPos = Vector( -3.444, -3.77, -0.329 ) -- Applied while sprinting
+SWEP.RunSightsAng = Vector( -5.738, -37.869, 0 )
+
+function SWEP:FireWeapon()
+	if SERVER then
+		local owner = self:GetOwner()
+		local ang = owner:GetAimVector():Angle()
+
+		local ent = ents.Create("m9k_milkor_nade")
+
+		ent:SetPos(LocalToWorld(Vector(0, -6, -5), angle_zero, self:GetShootPos(), ang))
+		ent:SetAngles(ang + Angle(90, 0, 0))
+		ent:SetOwner(owner)
+		ent:Spawn()
+		ent:Activate()
+	end
+
+	self:AddRecoil()
 end
