@@ -65,3 +65,13 @@ SWEP.SightsAng = Vector(0, 1, 0)
 
 SWEP.RunSightsPos = Vector(-3.708, -6.172, 0) -- Applied while sprinting
 SWEP.RunSightsAng = Vector(-7.661, -62.523, 0)
+
+local blocked = {
+	[5001] = true, -- CL_EVENT_MUZZLEFLASH0
+	[21] = true, -- AE_MUZZLEFLASH
+	[22] = true -- AE_NPC_MUZZLEFLASH
+}
+
+function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
+	return blocked[event]
+end
