@@ -47,7 +47,7 @@ SWEP.Primary.KickDown = 1 -- Maximum down recoil (skeet)
 SWEP.Primary.KickHorizontal = 1 -- Maximum side recoil (koolaid)
 
 -- Sounds
-SWEP.Primary.Sound = "Weapon_INT.Single" -- Sound played when firing
+SWEP.Primary.Sound = "7615p_remington.Single" -- Sound played when firing
 
 -- Aiming
 SWEP.Secondary.ScopeZoom = 10 -- Overrides SWEP.Secondary.IronFOV when set

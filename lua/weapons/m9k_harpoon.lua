@@ -58,6 +58,7 @@ function SWEP:PrimaryAttack()
 	self:TakePrimaryAmmo(1)
 
 	ply:SetAnimation(PLAYER_ATTACK1)
+	self:EmitSound("Weapon_Knife.Slash")
 
 	if SERVER then
 		local ent = ents.Create("m9k_thrown_harpoon")
