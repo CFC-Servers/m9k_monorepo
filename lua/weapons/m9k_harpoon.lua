@@ -43,7 +43,7 @@ end
 function SWEP:PrimaryAttack()
 	local ply = self:GetOwner()
 	local dir = ply:GetAimVector()
-	local pos = ply:M9K_GetShootPos()
+	local pos = LocalToWorld(Vector(0, -5, 2), angle_zero, ply:M9K_GetShootPos(), dir:Angle())
 
 	local tr = util.TraceLine({
 		start = pos,

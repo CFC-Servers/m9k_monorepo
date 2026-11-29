@@ -42,9 +42,6 @@ SWEP.Primary.KickUp = 10 -- Maximum up recoil (rise)
 SWEP.Primary.KickDown = 5 -- Maximum down recoil (skeet)
 SWEP.Primary.KickHorizontal = 5 -- Maximum side recoil (koolaid)
 
--- Sounds
-SWEP.Primary.Sound = "Double_Barrel.Single" -- Sound played when firing
-
 -- Extra modes
 SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
@@ -69,6 +66,13 @@ end
 
 function SWEP:GetAimCone()
 	return isDoubleShot and 0.06 or 0.03
+end
+
+function SWEP:FireEffects()
+	self:GetOwner():SetAnimation(PLAYER_ATTACK1)
+
+	self:EmitSound(isDoubleShot and "dbarrel_dblast" or "Double_Barrel.Single")
+	self:SetWeaponAnim(ACT_VM_PRIMARYATTACK)
 end
 
 function SWEP:ModifyBullet(bullet)

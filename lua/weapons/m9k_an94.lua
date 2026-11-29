@@ -76,23 +76,29 @@ function SWEP:ToggleFiremode()
 	self:EmitSound("Weapon_AR2.Empty")
 end
 
+local isBurstShot = false
+
 function SWEP:TakeAmmo()
-	self:TakePrimaryAmmo(self:GetAutomatic() and 1 or 2)
+	isBurstShot = not self:GetAutomatic() and self:Clip1() >= 2
+
+	self:TakePrimaryAmmo(isBurstShot and 2 or 1)
 end
 
 function SWEP:FireEffects()
 	self:GetOwner():SetAnimation(PLAYER_ATTACK1)
 
-	self:EmitSound(self:GetAutomatic() and "an94.Single" or "an94.Double")
+	self:EmitSound(isBurstShot and "an94.Double" or "an94.Single")
 	self:SetWeaponAnim(ACT_VM_PRIMARYATTACK)
 end
 
 function SWEP:ModifyBullet(bullet)
-	if not self:GetAutomatic() then
+	if isBurstShot then
 		local spread = self:GetAimCone()
 		local owner = self:GetOwner()
 
 		bullet.Num = 2
+
+		-- Undo custom spread since it doesn't work with multi-num bullets
 		bullet.Dir = (owner:GetAimVector():Angle() + owner:GetViewPunchAngles()):Forward()
 		bullet.Spread = Vector(spread, spread)
 	end

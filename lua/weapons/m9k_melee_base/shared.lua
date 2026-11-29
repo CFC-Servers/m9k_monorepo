@@ -233,9 +233,11 @@ function SWEP:Throw(class, snd)
 
 	if SERVER then
 		local ent = ents.Create(class)
+		local dir = ply:GetAimVector()
+		local pos = LocalToWorld(Vector(0, -5, 2), angle_zero, ply:M9K_GetShootPos(), dir:Angle())
 
 		ent:SetAngles(ply:EyeAngles())
-		ent:SetPos(ply:M9K_GetShootPos())
+		ent:SetPos(pos)
 		ent:SetOwner(ply)
 		ent:SetPhysicsAttacker(ply)
 		ent:Spawn()
