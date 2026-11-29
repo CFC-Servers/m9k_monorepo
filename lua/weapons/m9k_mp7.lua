@@ -61,6 +61,7 @@ SWEP.ReticleScale = 0.6
 -- Extra modes
 SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
+SWEP.AlwaysSilenced = true -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 SWEP.BoltAction = false -- Forces unscoping between shots
 
 -- Viewmodel offsets

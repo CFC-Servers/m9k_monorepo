@@ -76,7 +76,7 @@ function SWEP:SetWeaponAnim(tab, act)
 		BaseClass.SetWeaponAnim(self, tab, ACT_SHOTGUN_RELOAD_START)
 		self:SetNextIdle(CurTime() + 0.8)
 
-		return CurTime() + 0.9
+		return CurTime() + 1.7
 	end
 
 	return BaseClass.SetWeaponAnim(self, tab, act)

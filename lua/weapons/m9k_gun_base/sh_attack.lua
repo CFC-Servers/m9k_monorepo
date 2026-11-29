@@ -15,8 +15,8 @@ function SWEP:GetDamage(tab)
 	return tab.Primary.Damage * cvar_DamageMultiplier:GetFloat() * util.SharedRandom("m9k_damage", 0.95, 1.05)
 end
 
-local shotBiasMin = GetConVar( "ai_shot_bias_min" ):GetFloat()
-local shotBiasMax = GetConVar( "ai_shot_bias_max" ):GetFloat()
+local shotBiasMin = GetConVar("ai_shot_bias_min"):GetFloat()
+local shotBiasMax = GetConVar("ai_shot_bias_max"):GetFloat()
 
 local function getSpread(gun, dir, aimcone)
 	local owner = gun:GetOwner()

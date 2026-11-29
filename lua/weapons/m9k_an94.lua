@@ -64,31 +64,34 @@ SWEP.SightsAng = Vector(0, 0, 0)
 SWEP.RunSightsPos = Vector( -5.277, -8.584, 2.598 ) -- Applied while sprinting
 SWEP.RunSightsAng = Vector( -12.954, -52.088, 0 )
 
-function SWEP:ToggleFiremode()
-	local automatic = not self:GetAutomatic()
-	self:SetAutomatic(automatic)
+function SWEP:ToggleFiremode(tab)
+	local automatic = not tab.GetAutomatic(self)
+	tab.SetAutomatic(self, automatic)
 
 	if SERVER then
 		self:GetOwner():PrintMessage(HUD_PRINTTALK, automatic and "Automatic selected." or "Burst selected.")
 	end
 
-	self:SetNextAction(CurTime() + 0.2)
+	tab.SetNextAction(self, CurTime() + 0.2)
 	self:EmitSound("Weapon_AR2.Empty")
 end
 
+local isBurstShot = false
+
 function SWEP:TakeAmmo(tab)
-	tab.TakePrimaryAmmo(self, tab.GetAutomatic(self) and 1 or 2)
+	isBurstShot = not tab.GetAutomatic(self) and self:Clip1() >= 2
+	self:TakePrimaryAmmo(isBurstShot and 2 or 1)
 end
 
-function SWEP:FireEffects(tab)
+function SWEP:FireEffects()
 	self:GetOwner():SetAnimation(PLAYER_ATTACK1)
 
-	self:EmitSound(tab.GetAutomatic(self) and "an94.Single" or "an94.Double")
-	tab.SetWeaponAnim(self, tab, ACT_VM_PRIMARYATTACK)
+	self:EmitSound(isBurstShot and "an94.Double" or "an94.Single")
+	self:SetWeaponAnim(ACT_VM_PRIMARYATTACK)
 end
 
 function SWEP:ModifyBullet(tab, bullet)
-	if not tab.GetAutomatic(self) then
+	if isBurstShot then
 		local spread = tab.GetAimCone(self, tab)
 		local owner = self:GetOwner()
 
@@ -97,6 +100,8 @@ function SWEP:ModifyBullet(tab, bullet)
 		dir = dir:Forward()
 
 		bullet.Num = 2
+
+		-- Undo custom spread since it doesn't work with multi-num bullets
 		bullet.Dir = dir
 		bullet.Spread = Vector(spread, spread)
 	end
