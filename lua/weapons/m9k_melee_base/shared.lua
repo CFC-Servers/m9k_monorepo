@@ -169,6 +169,7 @@ function SWEP:HandleAttack()
 		local dmg = DamageInfo()
 		dmg:SetAttacker(ply)
 		dmg:SetInflictor(self)
+		dmg:SetWeapon(self)
 		dmg:SetDamagePosition(tr.HitPos)
 
 		local force = Vector(40, 20, 0)
