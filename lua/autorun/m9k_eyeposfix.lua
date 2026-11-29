@@ -6,7 +6,7 @@ function PLAYER:M9K_GetShootPos()
 end
 
 hook.Add( "SetupMove", "M9K_ShootPosPredFix", function(ply, mv, cmd)
-    if cmd:KeyDown(IN_ATTACK) then
+    if cmd:KeyDown(IN_ATTACK + IN_ATTACK2) then
         ply.M9K_RealShootpos = PLAYER_GetShootPos(ply)
     end
 end )
