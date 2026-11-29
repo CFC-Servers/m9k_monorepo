@@ -95,4 +95,21 @@ if CLIENT then
 
 		return (localFOV / defaultFOV) * cvar_ZoomSensitivityRatio:GetFloat()
 	end
+else
+	-- Removes the weapon by stripping it on the next tick
+	function SWEP:StripRemove()
+		local ply = self:GetOwner()
+
+		timer.Simple(0, function()
+			if not self:IsValid() then
+				return
+			end
+
+			if not ply:IsValid() then
+				self:Remove()
+			end
+
+			ply:StripWeapon(self:GetClass())
+		end)
+	end
 end
