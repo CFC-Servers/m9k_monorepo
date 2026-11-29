@@ -53,10 +53,10 @@ function SWEP:InterpolatedNetworkVar(name)
 		return
 	end
 
-	-- Since we're defining our own getters and settings we need a different name for the actual networkvar
+	-- Since we're defining our own getters and setters we need a different name for the actual networkvar
 	self:NetworkVar("Float", "NW" .. name)
 
-	-- Cache the getters and setters for more __index savings
+	-- Cache the nw getters and setters for more __index savings
 	local get = self["GetNW" .. name]
 	local set = self["SetNW" .. name]
 
