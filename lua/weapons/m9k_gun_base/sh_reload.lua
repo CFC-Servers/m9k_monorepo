@@ -19,15 +19,7 @@ function SWEP:CheckAmmo()
 
 	-- No ammo
 	if cvar_WeaponStrip:GetBool() and SERVER then
-		local ply = self:GetOwner()
-
-		timer.Simple(0, function()
-			if not self:IsValid() or not ply:IsValid() then
-				return
-			end
-
-			ply:StripWeapon(self:GetClass())
-		end)
+		self:StripRemove()
 	end
 end
 
