@@ -70,6 +70,7 @@ SWEP.RunSightsAng =  Vector( -15.2146, -36.522, 10 )
 function SWEP:SetWeaponAnim(act)
 	if self:IsReloading() and act == ACT_VM_IDLE then
 		act = ACT_SHOTGUN_RELOAD_FINISH
+		self:SetFinishReload(CurTime() + self:SequenceDuration() - 0.3)
 	end
 
 	if act == ACT_VM_RELOAD then
