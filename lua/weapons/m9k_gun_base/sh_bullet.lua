@@ -49,7 +49,7 @@ local easyPenMaterials = {
 
 function SWEP:BulletPenetration(iteration, attacker, tr, damage)
 	-- func_breakable already has this built-in, prevents bullets from doubling up
-	if tr.Entity:GetClass() == "func_breakable" then
+	if (tr.Entity:IsValid() and tr.Entity:GetClass() == "func_breakable") then
 		return false
 	end
 
