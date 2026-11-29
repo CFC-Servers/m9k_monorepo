@@ -249,7 +249,9 @@ local blockedSilencerEvents = {
 }
 
 function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
-	if (self.AlwaysSilenced or self:GetSilencer()) and blockedSilencerEvents[event] then
+	local tab = self:GetTable()
+
+	if (tab.AlwaysSilenced or tab.GetSilencer(self)) and blockedSilencerEvents[event] then
 		return true
 	end
 
