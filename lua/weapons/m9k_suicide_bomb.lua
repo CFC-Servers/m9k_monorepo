@@ -1,7 +1,5 @@
 AddCSLuaFile()
 
-SWEP.m_WeaponDeploySpeed = 10
-
 if CLIENT then
 	SWEP.WepSelectIcon = surface.GetTextureID("vgui/hud/m9k_suicide_bomb")
 end

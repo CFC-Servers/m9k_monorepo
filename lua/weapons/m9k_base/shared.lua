@@ -1,7 +1,4 @@
 AddCSLuaFile()
-
-SWEP.m_WeaponDeploySpeed = 10
-
 AddCSLuaFile("cl_sck.lua")
 
 if CLIENT then
