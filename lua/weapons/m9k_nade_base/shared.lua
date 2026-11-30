@@ -119,15 +119,7 @@ function SWEP:FinishReload()
 
 	if self:Ammo1() == 0 then
 		if SERVER then
-			local ply = self:GetOwner()
-
-			timer.Simple(0, function()
-				if not self:IsValid() or not ply:IsValid() then
-					return
-				end
-
-				ply:StripWeapon(self:GetClass())
-			end)
+			self:StripRemove()
 		end
 	else
 		self:SendWeaponAnim(ACT_VM_DRAW)
