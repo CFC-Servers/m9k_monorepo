@@ -101,7 +101,6 @@ killicon.Add( "m9k_improvised_explosive", "vgui/hud/m9k_ied_detonator", color_wh
 killicon.Add( "m9k_gdcwa_matador_90mm", "vgui/hud/m9k_matador", color_white )
 killicon.Add( "m9k_gdcwa_rpg_heat", "vgui/hud/m9k_rpg7", color_white )
 killicon.Add( "m9k_damascus", "vgui/hud/m9k_damascus", color_white )
-killicon.Add( "m9k_fists", "vgui/hud/m9k_fists", color_white )
 killicon.Add( "m9k_machete", "vgui/hud/m9k_machete", color_white )
 killicon.Add( "m9k_launched_ex41", "vgui/hud/m9k_ex41", color_white )
 killicon.Add( "m9k_oribital_cannon", "vgui/hud/m9k_orbital_strike", color_white )
