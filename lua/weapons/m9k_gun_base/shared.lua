@@ -121,7 +121,13 @@ end
 function SWEP:Deploy()
 	self:SetHoldType(self.HoldType)
 	self:SetActiveRecoil(angle_zero)
+
+	local vm = self:GetOwner():GetViewModel()
+	local rate = self.m_WeaponDeploySpeed or cvar_DefaultDeploySpeed:GetFloat()
+
 	self:SetWeaponAnim(self:GetSilencer() and ACT_VM_DRAW_SILENCED or ACT_VM_DRAW)
+	self:SetNextPrimaryFire(CurTime() + self:SequenceDuration() / rate)
+	vm:SetPlaybackRate(rate)
 
 	return true
 end
