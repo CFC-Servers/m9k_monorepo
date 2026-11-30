@@ -16,7 +16,8 @@ SWEP.Category = "M9K Assault Rifles"
 SWEP.Spawnable = true
 SWEP.AdminOnly = false
 
-SWEP.Slot = 3
+SWEP.Slot = 2
+SWEP.SlotPos = 41
 
 -- Models
 SWEP.ViewModelFlip = true

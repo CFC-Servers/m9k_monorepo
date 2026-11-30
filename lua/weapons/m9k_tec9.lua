@@ -16,7 +16,8 @@ SWEP.Category = "M9K Submachine Guns"
 SWEP.Spawnable = true
 SWEP.AdminOnly = false
 
-SWEP.Slot = 1
+SWEP.Slot = 2
+SWEP.SlotPos = 53
 
 -- Models
 SWEP.ViewModelFlip = true
