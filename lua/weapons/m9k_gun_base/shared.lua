@@ -85,6 +85,10 @@ include("sh_reload.lua")
 include("sh_running.lua")
 include("sh_view.lua")
 
+if SERVER then
+	include("sv_npc.lua")
+end
+
 function SWEP:Initialize()
 	BaseClass.Initialize(self)
 

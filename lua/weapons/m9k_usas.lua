@@ -81,3 +81,5 @@ function SWEP:SetWeaponAnim(act)
 
 	return BaseClass.SetWeaponAnim(self, act)
 end
+
+list.Add("NPCUsableWeapons", {class = "m9k_usas", title = SWEP.PrintName, category = "M9K"})

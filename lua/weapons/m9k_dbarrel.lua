@@ -92,3 +92,5 @@ function SWEP:SecondaryAttack()
 
 	isDoubleShot = false
 end
+
+list.Add("NPCUsableWeapons", {class = "m9k_dbarrel", title = SWEP.PrintName, category = "M9K"})

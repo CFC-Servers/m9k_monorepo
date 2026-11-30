@@ -103,3 +103,5 @@ function SWEP:ModifyBullet(bullet)
 		bullet.Spread = Vector(spread, spread)
 	end
 end
+
+list.Add("NPCUsableWeapons", {class = "m9k_an94", title = SWEP.PrintName, category = "M9K"})
