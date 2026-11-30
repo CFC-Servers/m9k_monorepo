@@ -76,8 +76,8 @@ function SWEP:GetSpread()
 	local aimcone = self:GetAimCone()
 
 	if owner:IsNPC() then
-		-- NPC's handle spread through WEAPON:GetNPCBulletSpread()
-		return owner:GetAimVector(), vector_origin
+		-- Treat NPC's like they're always aiming down sights
+		return owner:GetAimVector(), Vector(self.Primary.SpreadIronSights, self.Primary.SpreadIronSights)
 	end
 
 	local dir = (owner:GetAimVector():Angle() + owner:GetViewPunchAngles()):Forward()
