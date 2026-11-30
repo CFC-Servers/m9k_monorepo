@@ -58,14 +58,16 @@ SWEP.Secondary.IronFOV = 55 -- This sucks, it'll work but SWEP.Secondary.ScopeZo
 SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = true -- If set, E+RMB attaches a suppressor
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(-1, 0, 0) -- Applied while aiming
-SWEP.SightsAng = Vector(1)
+	SWEP.SightsPos = Vector(-1, 0, 0) -- Applied while aiming
+	SWEP.SightsAng = Vector(1)
 
-SWEP.RunSightsPos = Vector( 1.125, -0.866, 0.5 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( -18.08, 30.59, -5 )
+	SWEP.RunSightsPos = Vector(1.125, -0.866, 0.5) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-18.08, 30.59, -5)
+end
 
 list.Add("NPCUsableWeapons", {class = "m9k_m416", title = SWEP.PrintName, category = "M9K"})

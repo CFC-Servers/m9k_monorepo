@@ -65,15 +65,17 @@ SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.AlwaysSilenced = false -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, 0)
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, 0)
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(0, 0, 0)
-SWEP.SightsAng = Vector(0, 0, 0)
+	SWEP.SightsPos = Vector(0, 0, 0)
+	SWEP.SightsAng = Vector(0, 0, 0)
 
-SWEP.RunSightsPos = Vector(0, 0, 0)
-SWEP.RunSightsAng = Vector(0, 0, 0)
+	SWEP.RunSightsPos = Vector(0, 0, 0)
+	SWEP.RunSightsAng = Vector(0, 0, 0)
+end
 
 SWEP.CSMuzzleFlashes = true
 

@@ -58,14 +58,16 @@ SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.AlwaysSilenced = true -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 1, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 1, 0)
 
-SWEP.SightsPos = Vector(2, 0, 0.5) -- Applied while aiming
-SWEP.SightsAng = Vector(0, 1, 0)
+	SWEP.SightsPos = Vector(2, 0, 0.5) -- Applied while aiming
+	SWEP.SightsAng = Vector(0, 1, 0)
 
-SWEP.RunSightsPos = Vector(-3.708, -6.172, 0) -- Applied while sprinting
-SWEP.RunSightsAng = Vector(-7.661, -62.523, 0)
+	SWEP.RunSightsPos = Vector(-3.708, -6.172, 0) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-7.661, -62.523, 0)
+end
 
 list.Add("NPCUsableWeapons", {class = "m9k_mp9", title = SWEP.PrintName, category = "M9K"})

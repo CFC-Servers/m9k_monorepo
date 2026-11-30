@@ -51,15 +51,17 @@ SWEP.Secondary.IronFOV = 40 -- This sucks, it'll work but SWEP.Secondary.ScopeZo
 SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(3, 0, 0) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(3, 0, 0) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(3, -3, 0.5) -- Applied while aiming
-SWEP.SightsAng = Vector(0, 0, -5)
+	SWEP.SightsPos = Vector(3, -3, 0.5) -- Applied while aiming
+	SWEP.SightsAng = Vector(0, 0, -5)
 
-SWEP.RunSightsPos = Vector( 2.4946, -1.5644, 1.699 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( -20.1104, 35.1164, -12.959 )
+	SWEP.RunSightsPos = Vector(2.4946, -1.5644, 1.699) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-20.1104, 35.1164, -12.959)
+end
 
 SWEP.VElements = {{
 	Model = "models/Failure/MK6/m62.mdl",

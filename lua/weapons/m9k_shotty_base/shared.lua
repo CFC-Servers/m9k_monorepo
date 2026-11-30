@@ -42,12 +42,14 @@ SWEP.ShellTime = 0 -- Overrides the time it takes to reload a shell
 SWEP.IronSightTime = 0.15
 SWEP.ViewModelCorrection = 0 -- How much correction to apply to SWEP.ViewModelFOV when zooming, range [0-1]
 
-SWEP.CustomIdlePos = Vector(0, 0, -1)
-SWEP.CustomIdleAng = Vector(0, 0, 0)
-SWEP.SightsPos = Vector(-2.014, 0.1, 1.2)
-SWEP.SightsAng = Vector(0.551, 0.028, 0)
-SWEP.RunSightsPos = Vector(6.534, -4.646, 1.654)
-SWEP.RunSightsAng = Vector(-19.567, 68.622, 0)
+if CLIENT then
+	SWEP.CustomIdlePos = Vector(0, 0, -1)
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
+	SWEP.SightsPos = Vector(-2.014, 0.1, 1.2)
+	SWEP.SightsAng = Vector(0.551, 0.028, 0)
+	SWEP.RunSightsPos = Vector(6.534, -4.646, 1.654)
+	SWEP.RunSightsAng = Vector(-19.567, 68.622, 0)
+end
 
 function SWEP:SetupDataTables()
 	BaseClass.SetupDataTables(self)

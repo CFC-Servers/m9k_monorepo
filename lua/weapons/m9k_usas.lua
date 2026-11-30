@@ -57,15 +57,17 @@ SWEP.Secondary.IronFOV = 55 -- This sucks, it'll work but SWEP.Secondary.ScopeZo
 SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(2, 0, 0) -- Applied while aiming
-SWEP.SightsAng = Vector()
+	SWEP.SightsPos = Vector(2, 0, 0) -- Applied while aiming
+	SWEP.SightsAng = Vector()
 
-SWEP.RunSightsPos = Vector( -1.0328, 0, 0 ) -- Applied while sprinting
-SWEP.RunSightsAng =  Vector( -15.2146, -36.522, 10 )
+	SWEP.RunSightsPos = Vector(-1.0328, 0, 0) -- Applied while sprinting
+	SWEP.RunSightsAng =  Vector(-15.2146, -36.522, 10)
+end
 
 -- What a mess of a model
 function SWEP:SetWeaponAnim(act)

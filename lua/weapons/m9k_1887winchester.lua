@@ -58,14 +58,16 @@ SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.ShellTime = 0.5 -- Overrides the time it takes to reload a shell
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(2, 0, 1) -- Applied while aiming
-SWEP.SightsAng = Vector(0, 0, 3)
+	SWEP.SightsPos = Vector(2, 0, 1) -- Applied while aiming
+	SWEP.SightsAng = Vector(0, 0, 3)
 
-SWEP.RunSightsPos = Vector(-2.3095, -3.0514, 1.3965) -- Applied while sprinting
-SWEP.RunSightsAng = Vector(-19.8471, -33.9181, 10)
+	SWEP.RunSightsPos = Vector(-2.3095, -3.0514, 1.3965) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-19.8471, -33.9181, 10)
+end
 
 list.Add("NPCUsableWeapons", {class = "m9k_1887winchester", title = SWEP.PrintName, category = "M9K"})

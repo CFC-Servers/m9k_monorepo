@@ -48,12 +48,14 @@ SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.ShellTime = 0.5 -- Overrides the time it takes to reload a shell
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, -1) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.RunSightsPos = Vector( 11.475, -7.705, -2.787 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( 0.574, 51.638, 5.737 )
+	SWEP.RunSightsPos = Vector(11.475, -7.705, -2.787) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(0.574, 51.638, 5.737)
+end
 
 function SWEP:ShouldAimState()
 	return false
