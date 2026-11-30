@@ -104,4 +104,4 @@ function SWEP:ModifyBullet(bullet)
 	end
 end
 
-list.Add("NPCUsableWeapons", {class = "m9k_ak47", title = SWEP.PrintName, category = "M9K"})
+list.Add("NPCUsableWeapons", {class = "m9k_an94", title = SWEP.PrintName, category = "M9K"})
