@@ -16,7 +16,8 @@ SWEP.Category = "M9K Sniper Rifles"
 SWEP.Spawnable = true
 SWEP.AdminOnly = false
 
-SWEP.Slot = 3
+SWEP.Slot = 4
+SWEP.SlotPos = 41
 
 -- Models
 SWEP.ViewModelFlip = false

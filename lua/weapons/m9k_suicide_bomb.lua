@@ -18,6 +18,7 @@ SWEP.Spawnable = true
 SWEP.AdminOnly = false
 
 SWEP.Slot = 4
+SWEP.SlotPos = 27
 
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70

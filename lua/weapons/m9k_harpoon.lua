@@ -12,6 +12,9 @@ SWEP.Author = "TankNut"
 
 SWEP.Category = "M9K Specialties"
 
+SWEP.Slot = 0
+SWEP.SlotPos = 23
+
 SWEP.Spawnable = true
 SWEP.AdminOnly = false
 
