@@ -196,3 +196,11 @@ function SWEP:DoDrawCrosshair(x, y)
 
 	return BaseClass.DoDrawCrosshair(self, x, y)
 end
+
+function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
+	if self:InScope() and event == 5001 then
+		return true
+	end
+
+	return BaseClass.FireAnimationEvent(self, pos, ang, event, options, ent)
+end
