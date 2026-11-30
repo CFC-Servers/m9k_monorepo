@@ -118,6 +118,8 @@ function SWEP:SetupDataTables()
 	self:NetworkVar("Angle", "ActiveRecoil")
 end
 
+local cvar_DefaultDeploySpeed = GetConVar("sv_defaultdeployspeed")
+
 function SWEP:Deploy()
 	self:SetHoldType(self.HoldType)
 	self:SetActiveRecoil(angle_zero)
