@@ -29,9 +29,6 @@ AddSound( "Wep_imitavor.Cloth", CHAN_AUTO, 1, "weapons/tavor/famas_cloth.ogg" )
 
 -- F2000
 AddSound( "Weapon_F2000.Single", CHAN_WEAPON, 1, { "weapons/fokku_tc_f2000/shot-1.ogg", "weapons/fokku_tc_f2000/shot-2.ogg", "weapons/fokku_tc_f2000/shot-3.ogg", "weapons/fokku_tc_f2000/shot-4.ogg" } )
-AddSound( "f2000.playerbreathing", CHAN_AUTO, 1, "weapons/fokku_tc_f2000/playerbreathing.ogg" )
-AddSound( "f2000.lightcloth", CHAN_AUTO, 1, "weapons/fokku_tc_f2000/cloth2.ogg" )
-AddSound( "f2000.heavycloth", CHAN_AUTO, 1, "weapons/fokku_tc_f2000/cloth.ogg" )
 AddSound( "f2000.magout", CHAN_AUTO, 1, "weapons/fokku_tc_f2000/clipout.ogg" )
 AddSound( "f2000.magin", CHAN_AUTO, 1, "weapons/fokku_tc_f2000/clipin.ogg" )
 AddSound( "f2000.boltback", CHAN_AUTO, 1, { "weapons/fokku_tc_f2000/chargeback.ogg", "weapons/fokku_tc_f2000/chargeback1.ogg" } )
@@ -100,7 +97,6 @@ AddSound( "Dmgfok_vally.Draw", CHAN_AUTO, 1, "weapons/dmg_val/draw.ogg" )
 
 -- Vikhr
 AddSound( "Dmgfok_vikhr.Single", CHAN_WEAPON, 1, "weapons/dmg_vikhr/galil-1.ogg" )
-AddSound( "Dmgfok_vikhr.Silenced", CHAN_WEAPON, 1, "weapons/dmg_vikhr/galil-sil.ogg" )
 AddSound( "Dmgfok_vikhr.Clipout", CHAN_AUTO, 1, "weapons/dmg_vikhr/galil_clipout.ogg" )
 AddSound( "Dmgfok_vikhr.Clipin", CHAN_AUTO, 1, "weapons/dmg_vikhr/galil_clipin.ogg" )
 AddSound( "Dmgfok_vikhr.Boltpull", CHAN_AUTO, 1, "weapons/dmg_vikhr/galil_Boltpull.ogg" )
@@ -114,7 +110,6 @@ AddSound( "Masada.Magin1", CHAN_AUTO, 1, "weapons/masadamagpul/magin1.ogg" )
 AddSound( "Masada.Magin2", CHAN_AUTO, 1, "weapons/masadamagpul/magin2.ogg" )
 AddSound( "Masada.Foley", CHAN_AUTO, 1, "weapons/masadamagpul/foley.ogg" )
 AddSound( "Masada.Magout", CHAN_AUTO, 1, "weapons/masadamagpul/magout.ogg" )
-AddSound( "Masada.Magslap", CHAN_AUTO, 1, "weapons/masadamagpul/magslap.ogg" )
 AddSound( "Masada.Safety", CHAN_AUTO, 1, "weapons/masadamagpul/safety.ogg" )
 AddSound( "Masada.Chargerback", CHAN_AUTO, 1, "weapons/masadamagpul/chargerback.ogg" )
 AddSound( "Masada.Boltrelease", CHAN_AUTO, 1, "weapons/masadamagpul/boltrelease.ogg" )
@@ -123,13 +118,8 @@ AddSound( "Masada.Removesilencer", CHAN_AUTO, 1, "weapons/masadamagpul/removesil
 
 -- M4A1
 AddSound( "Dmgfok_M4A1.Single", CHAN_WEAPON, 1, "weapons/dmg_m4a1/m4a1_unsil-1.ogg" )
-AddSound( "Dmgfok_M4A1.Silencer_Off", CHAN_AUTO, 1, "weapons/dmg_m4a1/m4a1_silencer_off.ogg" )
-AddSound( "Dmgfok_M4A1.Silencer_On", CHAN_AUTO, 1, "weapons/dmg_m4a1/m4a1_silencer_on.ogg" )
-AddSound( "Dmgfok_M4A1.Clipout", CHAN_AUTO, 1, "weapons/dmg_m4a1/m4a1_clipout.ogg" )
-AddSound( "Dmgfok_M4A1.Clipin", CHAN_AUTO, 1, "weapons/dmg_m4a1/m4a1_clipin.ogg" )
 AddSound( "Dmgfok_M4A1.Boltrelease", CHAN_AUTO, 1, "weapons/dmg_m4a1/m4a1_boltrelease.ogg" )
 AddSound( "Dmgfok_M4A1.Boltrelease2", CHAN_AUTO, 1, "weapons/dmg_m4a1/m4a1_boltrelease_silenced.ogg" )
-AddSound( "Dmgfok_M4A1.Boltpull", CHAN_AUTO, 1, "weapons/dmg_m4a1/m4a1_boltpull.ogg" )
 
 -- M16A4
 AddSound( "Dmgfok_M16A4.Single", CHAN_WEAPON, 1, ")weapons/dmg_m16a4/shoot.ogg" )
@@ -225,10 +215,6 @@ AddSound( "Weapon_svuxx.Clipout", CHAN_AUTO, 1, "weapons/svu/g3sg1_clipout.ogg" 
 AddSound( "Weapon_svuxx.Slide", CHAN_AUTO, 1, "weapons/svu/g3sg1_slide.ogg" )
 
 -- Winchester Model 94
-AddSound( "Weapon_Win94.Single", CHAN_WEAPON, 1, "weapons/win94/scout_fire-1.ogg" )
-AddSound( "Weapon_Win94.Bolt", CHAN_AUTO, 1, "weapons/win94/scout_bolt.ogg" )
-AddSound( "weapons/hamburgpling.ogg", CHAN_AUTO, 1, "weapons/win94/hamburgpling.ogg" )
-AddSound( "Weapon_Win94.Clipout", CHAN_AUTO, 1, "weapons/win94/scout_clipout.ogg" )
 
 -- Striker 12
 AddSound( "ShotStriker12.Single", CHAN_WEAPON, 1, "weapons/striker12/xm1014-1.ogg" )
@@ -255,7 +241,6 @@ AddSound( "contender_g2.Single", CHAN_WEAPON, 1, { "weapons/g2contender/scout-1.
 AddSound( "contender_g2.Draw", CHAN_AUTO, 1, "weapons/g2contender/Draw.ogg" )
 AddSound( "contender_g2.Hammer", CHAN_AUTO, 1, { "weapons/g2contender/Cock-1.ogg", "weapons/g2contender/Cock-2.ogg" } )
 AddSound( "contender_g2.Open", CHAN_AUTO, 1, "weapons/g2contender/open_chamber.ogg" )
-AddSound( "contender_g2.Shellout", CHAN_AUTO, 1, "weapons/g2contender/Bullet_out.ogg" )
 AddSound( "contender_g2.Shellin", CHAN_AUTO, 1, "weapons/g2contender/Bullet_in.ogg" )
 AddSound( "contender_g2.Close", CHAN_AUTO, 1, "weapons/g2contender/close_chamber.ogg" )
 AddSound( "contender_g2.Shell", CHAN_AUTO, 1, { "weapons/g2contender/pl_shell1.ogg", "weapons/g2contender/pl_shell2.ogg", "weapons/g2contender/pl_shell3.ogg", "weapons/g2contender/pl_shell4.ogg" } )
@@ -328,7 +313,6 @@ AddSound( "Trench_07.Pump", CHAN_AUTO, 1, "weapons/1897trench/1897_deploy.ogg" )
 
 -- Browning Auto-5
 AddSound( "Weapon_a5.Single", CHAN_WEAPON, 1, "weapons/browninga5/xm1014-1.ogg" )
-AddSound( "Weapon_bauto5.InsertShell", CHAN_AUTO, 1, "weapons/browninga5/xm1014_insertshell.ogg" )
 AddSound( "Weapon_a5.back", CHAN_AUTO, 1, "weapons/browninga5/xm1014_check.ogg" )
 AddSound( "Weapon_a5.draw", CHAN_AUTO, 1, "weapons/browninga5/xm1014_deploy.ogg" )
 
@@ -404,11 +388,8 @@ AddSound( "FG42_weapon.BoltPull", CHAN_AUTO, 1, "weapons/fg42/ak47_boltpull.ogg"
 -- M1918 BAR
 AddSound( "Weapon_bar1.clipin", CHAN_AUTO, 1, "weapons/jen.ak/mag.in.ogg" )
 AddSound( "Weapon_bar1.clipout", CHAN_AUTO, 1, "weapons/jen.ak/mag.out.ogg" )
-AddSound( "Weapon_bar1.mag.tap", CHAN_AUTO, 1, "weapons/jen.ak/mag.tap.ogg" )
 AddSound( "Weapon_bar1.boltpull", CHAN_AUTO, 0.7, "weapons/jen.ak/bolt.pull.ogg" )
-AddSound( "Weapon_bar1.bolt.rel", CHAN_AUTO, 0.5, "weapons/jen.ak/bolt.rel.ogg" )
 AddSound( "Weapon_bar1.Single", CHAN_WEAPON, 1, "weapons/jen.ak/fire.ogg" )
-AddSound( "3rd_Weapon_bar1.Single", CHAN_WEAPON, 1, "weapons/jen.ak/fire.ogg" )
 
 -- Tactical 870
 AddSound( "WepRem870.single", CHAN_WEAPON, 1, "weapons/tact870/m3-1.ogg" )
@@ -585,12 +566,10 @@ AddSound( "Weapon_m92b.Single", CHAN_WEAPON, 1, ")weapons/beretta92/berettam92-1
 AddSound( "Weapon_beretta92.Clipout", CHAN_AUTO, 1, "weapons/beretta92/berettam92_clipout.ogg" )
 AddSound( "Weapon_beretta92.Clipin", CHAN_AUTO, 1, "weapons/beretta92/berettam92_clipin.ogg" )
 AddSound( "Weapon_beretta92.Sliderelease", CHAN_AUTO, 1, "weapons/beretta92/berettam92_sliderelease.ogg" )
-AddSound( "Weapon_beretta92.Slidepull", CHAN_AUTO, 1, "weapons/beretta92/berettam92_slidepull.ogg" )
 AddSound( "Weapon_beretta92.Slideback", CHAN_AUTO, 1, "weapons/beretta92/berettam92_slideback.ogg" )
 
 -- HK45C
 AddSound( "Weapon_hk45.Single", CHAN_WEAPON, 1, "weapons/hk45/hk45-1.ogg" )
-AddSound( "HK45C.Deploy", CHAN_AUTO, 1, "weapons/hk45/draw.ogg" )
 AddSound( "HK45C.Magout", CHAN_AUTO, 1, "weapons/hk45/magout.ogg" )
 AddSound( "HK45C.Magin", CHAN_AUTO, 1, "weapons/hk45/magin.ogg" )
 AddSound( "HK45C.Release", CHAN_AUTO, 1, "weapons/hk45/sliderelease.ogg" )
@@ -618,7 +597,6 @@ AddSound( "Dmgfok_glock.Clipout", CHAN_AUTO, 1, "weapons/dmg_glock/magout.ogg" )
 AddSound( "Dmgfok_glock.clipin", CHAN_AUTO, 1, "weapons/dmg_glock/magin.ogg" )
 AddSound( "Dmgfok_glock.Boltpull", CHAN_AUTO, 1, "weapons/dmg_glock/boltpull.ogg" )
 AddSound( "Dmgfok_glock.Boltrelease", CHAN_AUTO, 1, "weapons/dmg_glock/boltrelease.ogg" )
-AddSound( "Dmgfok_glock.Deploy", CHAN_AUTO, 1, "weapons/dmg_glock/mac10_deploy.ogg" )
 
 -- Colt 1911
 AddSound( "Dmgfok_co1911.Single", CHAN_WEAPON, 1, "weapons/dmg_colt1911/deagle-1.ogg" )
