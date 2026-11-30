@@ -54,12 +54,14 @@ SWEP.Primary.Sound = "BlackVulcan.Single" -- Sound played when firing
 SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.RunSightsPos = Vector( 2, -5, 0 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( -5, 30, 0 )
+	SWEP.RunSightsPos = Vector(2, -5, 0) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-5, 30, 0)
+end
 
 function SWEP:ShouldAimState()
 	return false

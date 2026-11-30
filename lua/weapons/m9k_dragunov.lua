@@ -62,14 +62,16 @@ SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.BoltAction = false -- Forces unscoping between shots
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(1, 0, -1) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(1, 0, -1) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(-1.241, -1.476, 0) -- Applied while aiming
-SWEP.SightsAng = Vector(0, 0, 0)
+	SWEP.SightsPos = Vector(-1.241, -1.476, 0) -- Applied while aiming
+	SWEP.SightsAng = Vector(0, 0, 0)
 
-SWEP.RunSightsPos = Vector( 3.934, -0.41, -1 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( -11.476, 35, 0 )
+	SWEP.RunSightsPos = Vector(3.934, -0.41, -1) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-11.476, 35, 0)
+end
 
 list.Add("NPCUsableWeapons", {class = "m9k_dragunov", title = SWEP.PrintName, category = "M9K"})

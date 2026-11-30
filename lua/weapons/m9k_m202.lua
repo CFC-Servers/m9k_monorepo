@@ -48,15 +48,17 @@ SWEP.Primary.Sound = "M202F.single" -- Sound played when firing
 SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, 0) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(-1, 0, 0) -- Applied while aiming
-SWEP.SightsAng = Vector(0, 1, 0)
+	SWEP.SightsPos = Vector(-1, 0, 0) -- Applied while aiming
+	SWEP.SightsAng = Vector(0, 1, 0)
 
-SWEP.RunSightsPos = Vector( 7.3256, 6.8881, -4.8875 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( -15.596, 53.0059, -11.98 )
+	SWEP.RunSightsPos = Vector(7.3256, 6.8881, -4.8875) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-15.596, 53.0059, -11.98)
+end
 
 function SWEP:SetWeaponAnim(act)
 	if act == ACT_VM_RELOAD then

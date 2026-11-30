@@ -62,12 +62,15 @@ SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.BoltAction = true -- Forces unscoping between shots
 
--- Viewmodel offsets
-SWEP.CustomIdlePos = Vector(0, 0, -2) -- Applied when the weapon is idle
-SWEP.CustomIdleAng = Vector(0, 0, 0)
+if CLIENT then
+	-- Viewmodel offsets
+	SWEP.CustomIdlePos = Vector(0, 0, -2) -- Applied when the weapon is idle
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
 
-SWEP.SightsPos = Vector(-3, -0.857, 0.36) -- Applied while aiming
-SWEP.SightsAng = Vector(0, 0, 0)
+	SWEP.SightsPos = Vector(-3, -0.857, 0.36) -- Applied while aiming
+	SWEP.SightsAng = Vector(0, 0, 0)
 
-SWEP.RunSightsPos = Vector( 0, 0, -1 ) -- Applied while sprinting
-SWEP.RunSightsAng = Vector( -20, 0, 0 )
+	SWEP.RunSightsPos = Vector(0, 0, -1) -- Applied while sprinting
+	SWEP.RunSightsAng = Vector(-20, 0, 0)
+end
+

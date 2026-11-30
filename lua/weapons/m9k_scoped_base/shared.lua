@@ -54,12 +54,14 @@ SWEP.BoltAction = true
 SWEP.IronSightTime = 0.15
 SWEP.ViewModelCorrection = 0.5 -- How much correction to apply to SWEP.ViewModelFOV when zooming, range [0-1]
 
-SWEP.CustomIdlePos = Vector(0, 0, 0)
-SWEP.CustomIdleAng = Vector(0, 0, 0)
-SWEP.SightsPos = Vector(-2.196, -2, 1)
-SWEP.SightsAng = Vector(0, 0, 0)
-SWEP.RunSightsPos = Vector(3.714, -3.714, 0.286)
-SWEP.RunSightsAng = Vector(-7, 43, 0)
+if CLIENT then
+	SWEP.CustomIdlePos = Vector(0, 0, 0)
+	SWEP.CustomIdleAng = Vector(0, 0, 0)
+	SWEP.SightsPos = Vector(-2.196, -2, 1)
+	SWEP.SightsAng = Vector(0, 0, 0)
+	SWEP.RunSightsPos = Vector(3.714, -3.714, 0.286)
+	SWEP.RunSightsAng = Vector(-7, 43, 0)
+end
 
 SWEP.ScopeScale = 0.7
 SWEP.ReticleScale = 0.5
