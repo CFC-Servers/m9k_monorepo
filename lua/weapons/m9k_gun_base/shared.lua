@@ -129,6 +129,8 @@ end
 
 function SWEP:Holster()
 	self:AbortReload() -- Cancel any in-progress reloads
+	self:SetRunState(0)
+	self:SetAimState(0)
 
 	return true
 end
