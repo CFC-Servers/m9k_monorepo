@@ -82,3 +82,5 @@ function SWEP:FireWeapon()
 
 	self:AddRecoil()
 end
+
+list.Add("NPCUsableWeapons", {class = "m9k_rpg7", title = SWEP.PrintName, category = "M9K"})

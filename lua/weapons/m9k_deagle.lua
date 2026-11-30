@@ -65,3 +65,5 @@ SWEP.SightsAng = Vector(0, 0, 0)
 
 SWEP.RunSightsPos = Vector( 3.444, -7.823, -6.27 ) -- Applied while sprinting
 SWEP.RunSightsAng = Vector( 60.695, 0, 0 )
+
+list.Add("NPCUsableWeapons", {class = "m9k_deagle", title = SWEP.PrintName, category = "M9K"})
