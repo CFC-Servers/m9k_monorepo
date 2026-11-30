@@ -121,8 +121,7 @@ end
 function SWEP:Deploy()
 	self:SetHoldType(self.HoldType)
 	self:SetActiveRecoil(angle_zero)
-
-	self:SetNextPrimaryFire(self:SetWeaponAnim(self:GetSilencer() and ACT_VM_DRAW_SILENCED or ACT_VM_DRAW))
+	self:SetWeaponAnim(self:GetSilencer() and ACT_VM_DRAW_SILENCED or ACT_VM_DRAW)
 
 	return true
 end
