@@ -87,9 +87,10 @@ end
 
 if CLIENT then
 	local cvar_ZoomSensitivityRatio = GetConVar("zoom_sensitivity_ratio")
+	local cvar_LegacySensitivity = GetConVar("m9k_legacy_sensitivity")
 
 	function SWEP:AdjustMouseSensitivity(sensitivity, localFOV, defaultFOV)
-		if localFOV == defaultFOV then
+		if localFOV == defaultFOV or cvar_LegacySensitivity:GetBool() then
 			return 1
 		end
 
