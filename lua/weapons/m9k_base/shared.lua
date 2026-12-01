@@ -86,15 +86,14 @@ function SWEP:InterpolatedNetworkVar(name)
 end
 
 if CLIENT then
-	local cvar_ZoomSensitivityRatio = GetConVar("zoom_sensitivity_ratio")
 	local cvar_LegacySensitivity = GetConVar("m9k_legacy_sensitivity")
 
 	function SWEP:AdjustMouseSensitivity(sensitivity, localFOV, defaultFOV)
-		if localFOV == defaultFOV or cvar_LegacySensitivity:GetBool() then
-			return 1
+		if cvar_LegacySensitivity:GetBool() and self:GetOwner():KeyDown(IN_ATTACK2) then
+			return 1 / (self:GetZoom() / 2)
 		end
 
-		return (localFOV / defaultFOV) * cvar_ZoomSensitivityRatio:GetFloat()
+		return -1
 	end
 else
 	-- Removes the weapon by stripping it on the next tick
