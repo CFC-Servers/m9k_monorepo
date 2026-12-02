@@ -26,6 +26,8 @@ SWEP.ViewModelFOV = 70
 SWEP.ViewModel = Model("models/weapons/v_dmascus.mdl")
 SWEP.WorldModel = Model("models/weapons/w_damascus_sword.mdl")
 
+SWEP.HoldType = "melee2"
+
 SWEP.BaseData = {}
 SWEP.AttackData = {
 	{
