@@ -15,7 +15,11 @@ end
 function SWEP:ToggleSilencer()
 	local silenced = not self:GetSilencer()
 	self:SetSilencer(silenced)
-	self:SetNextAction(self:SetWeaponAnim(silenced and ACT_VM_ATTACH_SILENCER or ACT_VM_DETACH_SILENCER))
+
+	local nextaction = self:SetWeaponAnim(silenced and ACT_VM_ATTACH_SILENCER or ACT_VM_DETACH_SILENCER)
+	self:SetNextPrimaryFire(nextaction)
+	self:SetNextSecondaryFire(nextaction)
+	self:SetNextAction(nextaction)
 end
 
 function SWEP:UpdateModes()
