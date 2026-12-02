@@ -77,16 +77,12 @@ function SWEP:SecondaryAttack()
 
 	local delay = self:GetDelay()
 
-	if delay == 5 then
-		delay = 10
-	elseif delay == 10 then
-		delay = 15
-	elseif delay == 15 then
-		delay = 20
-	elseif delay == 20 then
+	if delay < 15 then
+		delay = delay + 5
+	elseif delay < 60 then
+		delay = delay * 2
+	else
 		delay = 0
-	elseif delay == 0 then
-		delay = 5
 	end
 
 	self:SetDelay(delay)
