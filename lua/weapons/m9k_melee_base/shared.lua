@@ -45,6 +45,7 @@ SWEP.AttackData = {}
 
 SWEP.BlockInput = 0
 SWEP.BlockTime = 0.2
+SWEP.BlockAmount = 0
 
 if CLIENT then
 	SWEP.BlockPos = Vector()

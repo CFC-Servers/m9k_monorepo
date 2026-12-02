@@ -46,6 +46,7 @@ SWEP.AttackData = {
 
 SWEP.BlockInput = IN_ATTACK2
 SWEP.BlockTime = 0.2
+SWEP.BlockAmount = 0.8 -- Blocks 80% of damage
 
 if CLIENT then
 	SWEP.BlockPos = Vector(-1.267, -15.895, -7.205)
