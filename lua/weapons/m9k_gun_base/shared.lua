@@ -194,10 +194,11 @@ function SWEP:ShouldRunState()
 end
 
 function SWEP:ShouldAimState()
-	if self:GetRunning() then return false end
+	if not self.CanShootWhileRunning and self:GetRunning() then 
+		return false 
+	end
 
 	local ply = self:GetOwner()
-
 	return ply:KeyDown(IN_ATTACK2) and not ply:KeyDown(IN_USE)
 end
 
