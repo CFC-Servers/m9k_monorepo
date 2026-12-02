@@ -43,6 +43,14 @@ SWEP.HoldType = "knife"
 SWEP.BaseData = {}
 SWEP.AttackData = {}
 
+SWEP.BlockInput = 0
+SWEP.BlockTime = 0.2
+
+if CLIENT then
+	SWEP.BlockPos = Vector()
+	SWEP.BlockAng = Vector()
+end
+
 function SWEP:Initialize()
 	BaseClass.Initialize(self)
 
@@ -59,6 +67,8 @@ function SWEP:SetupDataTables()
 	self:NetworkVar("Float", "AttackDelay")
 	self:NetworkVar("Int", "AttackIndex")
 
+	self:InterpolatedNetworkVar("BlockState")
+
 	self:NetworkVar("Float", "NextAttack")
 end
 
@@ -72,6 +82,15 @@ end
 
 function SWEP:Holster()
 	self:SetAttackDelay(0)
+
+	return true
+end
+
+function SWEP:CanAttack()
+	local ply = self:GetOwner()
+
+	if self:GetNextAttack() > CurTime() then return false end
+	if ply:KeyDown(self.BlockInput) then return false end
 
 	return true
 end
@@ -202,10 +221,25 @@ end
 
 function SWEP:Think()
 	self:HandleAttack()
+
+	local ply = self:GetOwner()
+
+	local rate = FrameTime() / self.BlockTime
+	local blocking = ply:KeyDown(self.BlockInput) and self:GetNextAttack() <= CurTime()
+	local fraction = math.Approach(self:GetBlockState(), blocking and 1 or 0, rate)
+
+	self:SetBlockState(fraction)
+
+	ply:AnimRestartGesture(GESTURE_SLOT_VCD, ACT_HL2MP_FIST_BLOCK, true)
+	ply:AnimSetGestureWeight(GESTURE_SLOT_VCD, fraction)
+
+	if ply:KeyReleased(self.BlockInput) then
+		self:SetNextAttack(CurTime() + 0.1)
+	end
 end
 
 function SWEP:StartAttack(index, sequence, delay)
-	if self:GetNextAttack() > CurTime() then
+	if not self:CanAttack() then
 		return
 	end
 
@@ -226,7 +260,7 @@ function SWEP:StartAttack(index, sequence, delay)
 end
 
 function SWEP:Throw(class, snd)
-	if self:GetNextAttack() > CurTime() then return end
+	if not self:CanAttack() then return end
 
 	local ply = self:GetOwner()
 	ply:SetAnimation(PLAYER_ATTACK1)
@@ -251,5 +285,13 @@ function SWEP:Throw(class, snd)
 		phys:AddAngleVelocity(Vector(0, 500, 0))
 
 		self:StripRemove()
+	end
+end
+
+if CLIENT then
+	function SWEP:GetViewModelPosition(pos, ang)
+		self:AddViewModelOffset(self:GetBlockState(), pos, ang, self.BlockPos, self.BlockAng)
+
+		return pos, ang
 	end
 end

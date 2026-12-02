@@ -44,6 +44,14 @@ SWEP.AttackData = {
 	}
 }
 
+SWEP.BlockInput = IN_ATTACK2
+SWEP.BlockTime = 0.2
+
+if CLIENT then
+	SWEP.BlockPos = Vector(-1.267, -15.895, -7.205)
+	SWEP.BlockAng = Vector(70, -27.234, 70)
+end
+
 function SWEP:SetupDataTables()
 	BaseClass.SetupDataTables(self)
 
