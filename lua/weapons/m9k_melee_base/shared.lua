@@ -58,12 +58,14 @@ end
 function SWEP:SetupDataTables()
 	self:NetworkVar("Float", "AttackDelay")
 	self:NetworkVar("Int", "AttackIndex")
+
+	self:NetworkVar("Float", "NextAttack")
 end
 
 function SWEP:Deploy()
 	self:SetHoldType(self.HoldType)
 	self:SendWeaponAnim(ACT_VM_DRAW)
-	self:SetNextPrimaryFire(CurTime() + self:SequenceDuration())
+	self:SetNextAttack(CurTime() + self:SequenceDuration())
 
 	return true
 end
@@ -203,7 +205,7 @@ function SWEP:Think()
 end
 
 function SWEP:StartAttack(index, sequence, delay)
-	if self:GetNextPrimaryFire() > CurTime() then
+	if self:GetNextAttack() > CurTime() then
 		return
 	end
 
@@ -220,17 +222,17 @@ function SWEP:StartAttack(index, sequence, delay)
 	self:SetAttackDelay(CurTime() + data.Delay)
 	self:SetAttackIndex(index)
 
-	self:SetNextPrimaryFire(CurTime() + delay)
+	self:SetNextAttack(CurTime() + delay)
 end
 
 function SWEP:Throw(class, snd)
-	if self:GetNextPrimaryFire() > CurTime() then return end
+	if self:GetNextAttack() > CurTime() then return end
 
 	local ply = self:GetOwner()
 	ply:SetAnimation(PLAYER_ATTACK1)
 
 	self:EmitSound(snd)
-	self:SetNextPrimaryFire(math.huge)
+	self:SetNextAttack(math.huge)
 
 	if SERVER then
 		local ent = ents.Create(class)
