@@ -21,3 +21,7 @@ CreateConVar( "nuke_damage", 100, { FCVAR_REPLICATED, FCVAR_ARCHIVE }, "nuke var
 CreateConVar( "nuke_epic_blast.mp3e", 1, { FCVAR_REPLICATED, FCVAR_ARCHIVE }, "nuke variables" )
 
 CreateConVar( "m9k_enginespread", 0, { FCVAR_ARCHIVE, FCVAR_REPLICATED, FCVAR_NOTIFY }, "Use engine spread for M9K weapons, not recommended" )
+
+if CLIENT then
+	CreateClientConVar("m9k_legacy_sensitivity", 0, true, false, "Disable mouse sensitivity adjustment when weapons zoom in")
+end
