@@ -75,19 +75,8 @@ function SWEP:SecondaryAttack()
 	self:SetNextSecondaryFire(CurTime() + 0.1)
 	self:EmitSound("C4.PlantSound")
 
-	local delay = self:GetDelay()
-
-	if delay == 5 then
-		delay = 10
-	elseif delay == 10 then
-		delay = 15
-	elseif delay == 15 then
-		delay = 20
-	elseif delay == 20 then
-		delay = 0
-	elseif delay == 0 then
-		delay = 5
-	end
+	local delay = self:GetDelay() + 5
+	if delay > 60 then delay = 0 end
 
 	self:SetDelay(delay)
 
