@@ -86,16 +86,6 @@ function SWEP:InterpolatedNetworkVar(name)
 end
 
 if CLIENT then
-	local cvar_ZoomSensitivityRatio = GetConVar("zoom_sensitivity_ratio")
-
-	function SWEP:AdjustMouseSensitivity(sensitivity, localFOV, defaultFOV)
-		if localFOV == defaultFOV then
-			return 1
-		end
-
-		return (localFOV / defaultFOV) * cvar_ZoomSensitivityRatio:GetFloat()
-	end
-
 	function SWEP:AddViewModelOffset(fraction, pos, ang, offsetPos, offsetAng)
 		local x, y, z = offsetAng:Unpack()
 
