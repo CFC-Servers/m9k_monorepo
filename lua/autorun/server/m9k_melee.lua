@@ -9,7 +9,7 @@ hook.Add("EntityTakeDamage", "m9k_melee", function(ent, dmg)
 	end
 
 	local damageType = dmg:GetDamageType()
-	if damageType != DMG_CLUB and damageType != DMG_SLASH then
+	if damageType ~= DMG_CLUB and damageType ~= DMG_SLASH then
 		return
 	end
 
