@@ -49,13 +49,14 @@ SWEP.Primary.KickHorizontal = 0.3 -- Maximum side recoil (koolaid)
 
 -- Sounds
 SWEP.Primary.Sound = "Masada.Single" -- Sound played when firing
+SWEP.Primary.SilencedSound = "hk416weapon.SilencedSingle"
 
 -- Aiming
 SWEP.Secondary.IronFOV = 55 -- This sucks, it'll work but SWEP.Secondary.ScopeZoom is better
 
 -- Extra modes
 SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
-SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
+SWEP.CanBeSilenced = true -- If set, E+RMB attaches a suppressor
 
 if CLIENT then
 	-- Viewmodel offsets
