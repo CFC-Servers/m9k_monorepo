@@ -23,7 +23,8 @@ SWEP.SlotPos = 38
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_imi_tavor.mdl")
+SWEP.ViewModel = Model("models/weapons/c_imi_tavor.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_imi_tar21.mdl")
 
 SWEP.HoldType = "rpg"

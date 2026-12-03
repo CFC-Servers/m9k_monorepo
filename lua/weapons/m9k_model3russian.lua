@@ -23,7 +23,8 @@ SWEP.SlotPos = 27
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 60
 
-SWEP.ViewModel = Model("models/weapons/v_pist_model3.mdl")
+SWEP.ViewModel = Model("models/weapons/c_pist_model3.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_model_3_rus.mdl")
 
 SWEP.HoldType = "revolver"

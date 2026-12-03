@@ -23,7 +23,8 @@ SWEP.SlotPos = 49
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_b_t_mp9.mdl")
+SWEP.ViewModel = Model("models/weapons/c_b_t_mp9.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_brugger_thomet_mp9.mdl")
 
 SWEP.HoldType = "ar2"

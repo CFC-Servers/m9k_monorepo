@@ -23,7 +23,8 @@ SWEP.SlotPos = 21
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_tcom_deagle.mdl")
+SWEP.ViewModel = Model("models/weapons/c_tcom_deagle.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_tcom_deagle.mdl")
 
 SWEP.HoldType = "pistol"

@@ -23,7 +23,8 @@ SWEP.SlotPos = 51
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_50calm82.mdl")
+SWEP.ViewModel = Model("models/weapons/c_50calm82.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_barret_m82.mdl")
 
 SWEP.HoldType = "rpg"

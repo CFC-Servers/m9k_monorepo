@@ -23,7 +23,8 @@ SWEP.SlotPos = 25
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 60
 
-SWEP.ViewModel = Model("models/weapons/v_shot_mberg_590.mdl")
+SWEP.ViewModel = Model("models/weapons/c_shot_mberg_590.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_mossberg_590.mdl")
 
 SWEP.HoldType = "shotgun"

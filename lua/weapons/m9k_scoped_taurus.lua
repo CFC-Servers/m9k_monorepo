@@ -25,7 +25,8 @@ SWEP.SlotPos = 32
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_raging_bull_scoped.mdl")
+SWEP.ViewModel = Model("models/weapons/c_raging_bull_scoped.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_raging_bull_scoped.mdl")
 
 SWEP.HoldType = "revolver"

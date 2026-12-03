@@ -8,7 +8,8 @@ SWEP.DrawWeaponInfoBox = false
 
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
-SWEP.ViewModel = Model("models/weapons/v_invisible_nade.mdl")
+SWEP.ViewModel = Model("models/weapons/c_m61_frag.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_grenade.mdl")
 
 SWEP.Primary.Ammo = "Grenade"

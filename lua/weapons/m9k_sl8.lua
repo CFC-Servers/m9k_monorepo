@@ -23,7 +23,8 @@ SWEP.SlotPos = 47
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_hk_sl8.mdl")
+SWEP.ViewModel = Model("models/weapons/c_hk_sl8.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_hk_sl8.mdl")
 
 SWEP.HoldType = "ar2"

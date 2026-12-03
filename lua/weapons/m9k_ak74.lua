@@ -23,7 +23,8 @@ SWEP.SlotPos = 23
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 65
 
-SWEP.ViewModel = Model("models/weapons/v_tct_ak47.mdl")
+SWEP.ViewModel = Model("models/weapons/c_tct_ak47.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_tct_ak47.mdl")
 
 SWEP.HoldType = "ar2"

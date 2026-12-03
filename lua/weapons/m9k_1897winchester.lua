@@ -23,7 +23,8 @@ SWEP.SlotPos = 31
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_1897trenchshot.mdl")
+SWEP.ViewModel = Model("models/weapons/c_1897trenchshot.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_winchester_1897_trench.mdl")
 
 SWEP.HoldType = "shotgun"

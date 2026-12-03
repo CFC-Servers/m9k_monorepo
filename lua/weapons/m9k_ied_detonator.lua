@@ -23,7 +23,8 @@ SWEP.SlotPos = 25
 
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 75
-SWEP.ViewModel = Model("models/weapons/v_invisib.mdl")
+SWEP.ViewModel = Model("models/weapons/c_ied_detonator.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_camphon2.mdl")
 
 SWEP.Primary.Ammo = "Improvised_Explosive"
@@ -39,25 +40,10 @@ SWEP.Secondary.DefaultClip = 0
 SWEP.VElements = {{
 	Model = "models/weapons/w_camphon2.mdl",
 	Bone = "Da Machete",
-	Pos = Vector(-4.327, -6.361, 15.64),
+	Pos = Vector(-4.380, -6.439, 15.831),
 	Ang = Angle(-141.658, -25.886, -28.254),
-	Scale = Vector(1, 1, 1)
+	Scale = Vector(1.012, 1.012, 1.012)
 }}
-
-SWEP.ViewModelBoneMods = {
-	["r-ring-low"]   = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0.148, 0), Ang = Angle(14.43, 0, 0)},
-	["r-middle-mid"] = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(-77.495, 0, 0)},
-	["r-pinky-mid"]  = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(-101.027, 0, 0)},
-	["r-ring-mid"]   = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(-86.765, 0, 0)},
-	["r-index-low"]  = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(-3.405, 0, 0)},
-	["r-forearm"]    = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(0, 3.042, 100.974)},
-	["r-thumb-mid"]  = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(38.379, 0, 0)},
-	["r-index-mid"]  = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(-108.598, 0, 0)},
-	["r-middle-low"] = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(4.488, 0, 0)},
-	["r-pinky-low"]  = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(25.802, 0, 0)},
-	["r-thumb-tip"]  = {Scale = Vector(1, 0.845, 0.989), Pos = Vector(0, 0, 0),     Ang = Angle(-17.769, 0, 0)},
-	["r-thumb-low"]  = {Scale = Vector(1, 1, 1),         Pos = Vector(0, 0, 0),     Ang = Angle(-13.4, 32.006, -34.099)}
-}
 
 function SWEP:Initialize()
 	BaseClass.Initialize(self)

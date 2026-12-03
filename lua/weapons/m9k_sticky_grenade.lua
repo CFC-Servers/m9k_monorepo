@@ -23,7 +23,8 @@ SWEP.SlotPos = 24
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_sticky_grenade.mdl")
+SWEP.ViewModel = Model("models/weapons/c_sticky_grenade.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_sticky_grenade.mdl")
 
 -- Stats

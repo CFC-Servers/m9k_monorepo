@@ -23,7 +23,8 @@ SWEP.SlotPos = 24
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_p08_luger.mdl")
+SWEP.ViewModel = Model("models/weapons/c_p08_luger.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_luger_p08.mdl")
 
 SWEP.HoldType = "pistol"

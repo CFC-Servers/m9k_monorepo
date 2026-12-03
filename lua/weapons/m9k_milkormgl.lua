@@ -23,7 +23,8 @@ SWEP.SlotPos = 30
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_milkor_mgl1.mdl")
+SWEP.ViewModel = Model("models/weapons/c_milkor_mgl1.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_milkor_mgl1.mdl")
 
 SWEP.HoldType = "shotgun"

@@ -23,7 +23,8 @@ SWEP.SlotPos = 27
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_spas12_shot.mdl")
+SWEP.ViewModel = Model("models/weapons/c_spas12_shot.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_spas_12.mdl")
 
 SWEP.HoldType = "shotgun"

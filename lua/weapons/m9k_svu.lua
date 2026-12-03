@@ -23,7 +23,8 @@ SWEP.SlotPos = 49
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_sniper_svu.mdl")
+SWEP.ViewModel = Model("models/weapons/c_sniper_svu.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_dragunov_svu.mdl")
 
 SWEP.HoldType = "rpg"

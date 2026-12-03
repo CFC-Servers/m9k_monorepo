@@ -23,7 +23,8 @@ SWEP.SlotPos = 21
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_dmascus.mdl")
+SWEP.ViewModel = Model("models/weapons/c_dmascus.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_damascus_sword.mdl")
 
 SWEP.BaseData = {}

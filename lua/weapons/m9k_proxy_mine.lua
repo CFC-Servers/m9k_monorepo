@@ -22,7 +22,8 @@ SWEP.SlotPos = 26
 
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
-SWEP.ViewModel = Model("models/weapons/v_px.mdl")
+SWEP.ViewModel = Model("models/weapons/c_px.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_px.mdl")
 
 SWEP.Primary.Ammo = "ProxMine"

@@ -23,7 +23,8 @@ SWEP.SlotPos = 39
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_dmg_vally.mdl")
+SWEP.ViewModel = Model("models/weapons/c_dmg_vally.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_dmg_vally.mdl")
 
 SWEP.HoldType = "ar2"

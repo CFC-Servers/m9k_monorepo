@@ -23,7 +23,8 @@ SWEP.SlotPos = 22
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_dmg_glock.mdl")
+SWEP.ViewModel = Model("models/weapons/c_dmg_glock.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_dmg_glock.mdl")
 
 SWEP.HoldType = "pistol"

@@ -23,7 +23,8 @@ SWEP.SlotPos = 33
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_MAT.mdl")
+SWEP.ViewModel = Model("models/weapons/c_mat.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_GDCW_MATADOR_RL.mdl")
 
 SWEP.HoldType = "rpg"
