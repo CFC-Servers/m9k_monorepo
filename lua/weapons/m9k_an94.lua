@@ -68,6 +68,7 @@ end
 
 function SWEP:ToggleFiremode()
 	local automatic = not self:GetAutomatic()
+	self.Primary.RPM = automatic and 600 or 300
 	self:SetAutomatic(automatic)
 
 	if SERVER then
