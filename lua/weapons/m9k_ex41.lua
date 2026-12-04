@@ -64,10 +64,10 @@ if CLIENT then
 	SWEP.RunSightsAng = Vector(-1.721, 49.917, 0)
 end
 
-function SWEP:SetWeaponAnim(act)
+function SWEP:SetWeaponAnim(act, time)
 	if act == ACT_VM_IDLE then return end
 
-	return BaseClass.SetWeaponAnim(self, act)
+	return BaseClass.SetWeaponAnim(self, act, time)
 end
 
 function SWEP:FireWeapon()

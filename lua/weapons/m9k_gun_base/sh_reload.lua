@@ -37,7 +37,7 @@ function SWEP:StartReload()
 	local silenced = self:GetSilencer()
 
 	self:GetOwner():SetAnimation(PLAYER_RELOAD)
-	self:SetFinishReload(self:SetWeaponAnim(silenced and ACT_VM_RELOAD_SILENCED or ACT_VM_RELOAD))
+	self:SetFinishReload(self:SetWeaponAnim(silenced and ACT_VM_RELOAD_SILENCED or ACT_VM_RELOAD, self.ReloadTime))
 end
 
 function SWEP:FinishReload()

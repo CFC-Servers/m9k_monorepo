@@ -153,10 +153,10 @@ function SWEP:Think()
 	end
 end
 
-function SWEP:SetWeaponAnim(act)
+function SWEP:SetWeaponAnim(act, time)
 	if act == ACT_VM_IDLE then return end
 
-	return BaseClass.SetWeaponAnim(self, act)
+	return BaseClass.SetWeaponAnim(self, act, time)
 end
 
 function SWEP:FireWeapon()
