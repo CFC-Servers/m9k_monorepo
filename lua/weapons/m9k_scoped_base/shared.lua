@@ -106,6 +106,8 @@ if SERVER then
 end
 
 function SWEP:InScope()
+	if self:GetOwner():IsNPC() then return true end
+
 	return self:ShouldAimState()
 end
 
