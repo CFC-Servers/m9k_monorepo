@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 70
 
 SWEP.ViewModel = Model("models/weapons/c_doublebarrl.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3364
 SWEP.WorldModel = Model("models/weapons/w_double_barrel_shotgun.mdl")
 
 SWEP.HoldType = "shotgun"

@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 65
 
 SWEP.ViewModel = Model("models/weapons/c_minigunvulcan.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.4696
 SWEP.WorldModel = Model("models/weapons/w_m134_minigun.mdl")
 
 SWEP.HoldType = "shotgun"

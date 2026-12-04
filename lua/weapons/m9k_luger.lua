@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 70
 
 SWEP.ViewModel = Model("models/weapons/c_p08_luger.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3286
 SWEP.WorldModel = Model("models/weapons/w_luger_p08.mdl")
 
 SWEP.HoldType = "pistol"

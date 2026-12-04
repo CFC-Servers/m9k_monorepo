@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 70
 
 SWEP.ViewModel = Model("models/weapons/c_knife_x.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3164
 SWEP.WorldModel = Model("models/weapons/w_extreme_ratio.mdl")
 
 SWEP.BaseData = {

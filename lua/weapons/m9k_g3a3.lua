@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 70
 
 SWEP.ViewModel = Model("models/weapons/c_hk_g3_rif.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3298
 SWEP.WorldModel = Model("models/weapons/w_hk_g3.mdl")
 
 SWEP.HoldType = "ar2"

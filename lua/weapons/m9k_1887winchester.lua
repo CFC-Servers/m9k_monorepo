@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 70
 
 SWEP.ViewModel = Model("models/weapons/c_1887winchester.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.1214
 SWEP.WorldModel = Model("models/weapons/w_winchester_1887.mdl")
 
 SWEP.HoldType = "shotgun"

@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 65
 
 SWEP.ViewModel = Model("models/weapons/c_ares_shrike01.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3164
 SWEP.WorldModel = Model("models/weapons/w_ares_shrike.mdl")
 
 SWEP.HoldType = "ar2"

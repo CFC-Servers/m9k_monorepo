@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 65
 
 SWEP.ViewModel = Model("models/weapons/c_tommy_g.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.4164
 SWEP.WorldModel = Model("models/weapons/w_tommy_gun.mdl")
 
 SWEP.HoldType = "smg"

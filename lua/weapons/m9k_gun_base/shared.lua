@@ -18,6 +18,7 @@ SWEP.ViewModelFOV = 65
 
 SWEP.ViewModel = Model("models/weapons/c_tct_famas.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1
 SWEP.WorldModel = Model("models/weapons/w_tct_famas.mdl")
 
 SWEP.HoldType = "ar2"

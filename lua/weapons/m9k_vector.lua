@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 70
 
 SWEP.ViewModel = Model("models/weapons/c_kriss_svs.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3286
 SWEP.WorldModel = Model("models/weapons/w_kriss_vector.mdl")
 
 SWEP.HoldType = "smg"

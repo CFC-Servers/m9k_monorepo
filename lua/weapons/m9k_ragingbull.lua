@@ -25,6 +25,7 @@ SWEP.ViewModelFOV = 65
 
 SWEP.ViewModel = Model("models/weapons/c_raging_bull.mdl")
 SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 2.1319
 SWEP.WorldModel = Model("models/weapons/w_taurus_raging_bull.mdl")
 
 SWEP.HoldType = "revolver"
