@@ -23,7 +23,9 @@ SWEP.SlotPos = 26
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 65
 
-SWEP.ViewModel = Model("models/weapons/v_pistberettam92.mdl")
+SWEP.ViewModel = Model("models/weapons/c_pistberettam92.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3339
 SWEP.WorldModel = Model("models/weapons/w_beretta_m92.mdl")
 
 SWEP.HoldType = "pistol"

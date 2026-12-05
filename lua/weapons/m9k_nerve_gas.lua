@@ -23,7 +23,8 @@ SWEP.SlotPos = 22
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_invisible_nade.mdl")
+SWEP.ViewModel = Model("models/weapons/c_nerve_gas.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_grenade.mdl")
 
 -- Stats
@@ -34,9 +35,9 @@ SWEP.GrenadeClass = "m9k_nervegasnade"
 SWEP.VElements = {{
 	Model = Model("models/healthvial.mdl"),
 	Bone = "v_weapon.Flashbang_Parent",
-	Pos = Vector(-0.076, 0.24, 0.063),
+	Pos = Vector(-0.101, 0.319, 0.084),
 	Ang = Angle(17.351, 8.782, 99.302),
-	Scale = Vector(0.54, 0.54, 0.54),
+	Scale = Vector(0.719, 0.719, 0.719),
 	Material = Material("models/weapons/gv/nerve_vial.vmt")
 }}
 

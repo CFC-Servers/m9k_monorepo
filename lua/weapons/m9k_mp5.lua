@@ -23,7 +23,9 @@ SWEP.SlotPos = 46
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_navymp5.mdl")
+SWEP.ViewModel = Model("models/weapons/c_navymp5.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3500
 SWEP.WorldModel = Model("models/weapons/w_hk_mp5.mdl")
 
 SWEP.HoldType = "ar2"

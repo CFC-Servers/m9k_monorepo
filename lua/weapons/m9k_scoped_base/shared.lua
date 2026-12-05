@@ -8,7 +8,8 @@ SWEP.DrawCrosshair = false
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_m98bravo.mdl")
+SWEP.ViewModel = Model("models/weapons/c_m98bravo.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_barrett_m98b.mdl")
 
 SWEP.HoldType = "ar2"

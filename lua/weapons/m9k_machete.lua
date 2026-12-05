@@ -23,7 +23,9 @@ SWEP.SlotPos = 25
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 60
 
-SWEP.ViewModel = Model("models/weapons/v_machete.mdl")
+SWEP.ViewModel = Model("models/weapons/c_machete.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.1242
 SWEP.WorldModel = Model("models/weapons/w_fc2_machete.mdl")
 
 SWEP.BaseData = {}

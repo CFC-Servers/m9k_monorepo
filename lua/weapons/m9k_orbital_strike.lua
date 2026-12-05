@@ -23,7 +23,8 @@ SWEP.SlotPos = 35
 
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
-SWEP.ViewModel = Model("models/weapons/v_invisib.mdl")
+SWEP.ViewModel = Model("models/weapons/c_orbital_strike.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_binos.mdl")
 
 SWEP.Primary.Ammo = "SatCannon"
@@ -38,30 +39,11 @@ SWEP.Secondary.DefaultClip = 0
 
 SWEP.VElements = {{
 	Model = "models/weapons/binos.mdl",
-	Bone = "r-thumb-low",
-	Pos = Vector(3.907, -0.109, -1.125),
+	Bone = "binos_bone",
+	Pos = Vector(3.955, -0.110, -1.139),
 	Ang = Angle(-2.829, 27.281, 105.791),
-	Scale = Vector(0.5, 0.5, 0.5 )
+	Scale = Vector(0.506, 0.506, 0.506)
 }}
-
-SWEP.ViewModelBoneMods = {
-	["l-ring-low"]          = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-19.507, 0, 0)},
-	["r-index-mid"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-71.792, 0, 0)},
-	["r-middle-low"]        = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-21.483, 1.309, 0)},
-	["l-upperarm-movement"] = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, -0.88),         Ang = Angle(0, 0, 0)},
-	["Da Machete"]          = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0.263, -1.826),    Ang = Angle(0, 0, 0)},
-	["r-ring-low"]          = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-17.507, 0, 0)},
-	["r-pinky-mid"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-47.32, 0, 0)},
-	["r-ring-mid"]          = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-54.065, 0, 0)},
-	["r-index-low"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-49.646, 0, 0)},
-	["r-thumb-tip"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-17.666, 0, 0)},
-	["r-upperarm-movement"] = {Scale = Vector(1, 1, 1), Pos = Vector(7.394, 2.101, -9.54), Ang = Angle(-10.502, -12.632, 68.194)},
-	["r-pinky-low"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-21.526, 0, 0)},
-	["r-middle-mid"]        = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-37.065, 0, 0)},
-	["r-thumb-mid"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-4.816, 18.775, -30.143)},
-	["l-index-low"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-49.646, 0, 0)},
-	["r-thumb-low"]         = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0),             Ang = Angle(-0.982, 0, 0)}
-}
 
 local cvar_AdminOnly = GetConVar("OrbitalStrikeAdminOnly")
 

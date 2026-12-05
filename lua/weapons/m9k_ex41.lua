@@ -23,7 +23,9 @@ SWEP.SlotPos = 28
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_ex41.mdl")
+SWEP.ViewModel = Model("models/weapons/c_ex41.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3372
 SWEP.WorldModel = Model("models/weapons/w_ex41.mdl")
 
 SWEP.HoldType = "shotgun"
