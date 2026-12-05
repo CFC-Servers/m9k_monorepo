@@ -85,7 +85,33 @@ function SWEP:InterpolatedNetworkVar(name)
 	end
 end
 
-if SERVER then
+if CLIENT then
+	function SWEP:AddViewModelOffset(fraction, pos, ang, offsetPos, offsetAng)
+		local x, y, z = offsetAng:Unpack()
+
+		ang:RotateAroundAxis(ang:Right(), x * fraction)
+		ang:RotateAroundAxis(ang:Up(), y * fraction)
+		ang:RotateAroundAxis(ang:Forward(), z * fraction)
+
+		x, y, z = offsetPos:Unpack()
+
+		local right = ang:Right()
+		right:Mul(fraction)
+		right:Mul(x)
+
+		local forward = ang:Forward()
+		forward:Mul(fraction)
+		forward:Mul(y)
+
+		local up = ang:Up()
+		up:Mul(fraction)
+		up:Mul(z)
+
+		pos:Add(right)
+		pos:Add(forward)
+		pos:Add(up)
+	end
+else
 	-- Removes the weapon by stripping it on the next tick
 	function SWEP:StripRemove()
 		local ply = self:GetOwner()

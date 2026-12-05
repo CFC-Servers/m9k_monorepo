@@ -26,6 +26,8 @@ SWEP.ViewModelFOV = 60
 SWEP.ViewModel = Model("models/weapons/v_machete.mdl")
 SWEP.WorldModel = Model("models/weapons/w_fc2_machete.mdl")
 
+SWEP.HoldType = "melee"
+
 SWEP.BaseData = {}
 SWEP.AttackData = {
 	{

@@ -26,6 +26,8 @@ SWEP.ViewModelFOV = 70
 SWEP.ViewModel = Model("models/weapons/v_dmascus.mdl")
 SWEP.WorldModel = Model("models/weapons/w_damascus_sword.mdl")
 
+SWEP.HoldType = "melee2"
+
 SWEP.BaseData = {}
 SWEP.AttackData = {
 	{
@@ -41,6 +43,15 @@ SWEP.AttackData = {
 		Hull = 5
 	}
 }
+
+SWEP.BlockInput = IN_ATTACK2
+SWEP.BlockTime = 0.2
+SWEP.BlockAmount = 0.8 -- Blocks 80% of damage
+
+if CLIENT then
+	SWEP.BlockPos = Vector(-1.267, -15.895, -7.205)
+	SWEP.BlockAng = Vector(70, -27.234, 70)
+end
 
 function SWEP:SetupDataTables()
 	BaseClass.SetupDataTables(self)

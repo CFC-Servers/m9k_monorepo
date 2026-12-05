@@ -43,6 +43,15 @@ SWEP.HoldType = "knife"
 SWEP.BaseData = {}
 SWEP.AttackData = {}
 
+SWEP.BlockInput = 0
+SWEP.BlockTime = 0.2
+SWEP.BlockAmount = 0
+
+if CLIENT then
+	SWEP.BlockPos = Vector()
+	SWEP.BlockAng = Vector()
+end
+
 function SWEP:Initialize()
 	BaseClass.Initialize(self)
 
@@ -58,18 +67,31 @@ end
 function SWEP:SetupDataTables()
 	self:NetworkVar("Float", "AttackDelay")
 	self:NetworkVar("Int", "AttackIndex")
+
+	self:InterpolatedNetworkVar("BlockState")
+
+	self:NetworkVar("Float", "NextAttack")
 end
 
 function SWEP:Deploy()
 	self:SetHoldType(self.HoldType)
 	self:SendWeaponAnim(ACT_VM_DRAW)
-	self:SetNextPrimaryFire(CurTime() + self:SequenceDuration())
+	self:SetNextAttack(CurTime() + self:SequenceDuration())
 
 	return true
 end
 
 function SWEP:Holster()
 	self:SetAttackDelay(0)
+
+	return true
+end
+
+function SWEP:CanAttack()
+	local ply = self:GetOwner()
+
+	if self:GetNextAttack() > CurTime() then return false end
+	if ply:KeyDown(self.BlockInput) then return false end
 
 	return true
 end
@@ -200,10 +222,25 @@ end
 
 function SWEP:Think()
 	self:HandleAttack()
+
+	local ply = self:GetOwner()
+
+	local rate = FrameTime() / self.BlockTime
+	local blocking = ply:KeyDown(self.BlockInput) and self:GetNextAttack() <= CurTime()
+	local fraction = math.Approach(self:GetBlockState(), blocking and 1 or 0, rate)
+
+	self:SetBlockState(fraction)
+
+	ply:AnimRestartGesture(GESTURE_SLOT_VCD, ACT_HL2MP_FIST_BLOCK, true)
+	ply:AnimSetGestureWeight(GESTURE_SLOT_VCD, fraction)
+
+	if ply:KeyReleased(self.BlockInput) then
+		self:SetNextAttack(CurTime() + 0.1)
+	end
 end
 
 function SWEP:StartAttack(index, sequence, delay)
-	if self:GetNextPrimaryFire() > CurTime() then
+	if not self:CanAttack() then
 		return
 	end
 
@@ -220,17 +257,17 @@ function SWEP:StartAttack(index, sequence, delay)
 	self:SetAttackDelay(CurTime() + data.Delay)
 	self:SetAttackIndex(index)
 
-	self:SetNextPrimaryFire(CurTime() + delay)
+	self:SetNextAttack(CurTime() + delay)
 end
 
 function SWEP:Throw(class, snd)
-	if self:GetNextPrimaryFire() > CurTime() then return end
+	if not self:CanAttack() then return end
 
 	local ply = self:GetOwner()
 	ply:SetAnimation(PLAYER_ATTACK1)
 
 	self:EmitSound(snd)
-	self:SetNextPrimaryFire(math.huge)
+	self:SetNextAttack(math.huge)
 
 	if SERVER then
 		local ent = ents.Create(class)
@@ -249,5 +286,13 @@ function SWEP:Throw(class, snd)
 		phys:AddAngleVelocity(Vector(0, 500, 0))
 
 		self:StripRemove()
+	end
+end
+
+if CLIENT then
+	function SWEP:GetViewModelPosition(pos, ang)
+		self:AddViewModelOffset(self:GetBlockState(), pos, ang, self.BlockPos, self.BlockAng)
+
+		return pos, ang
 	end
 end
