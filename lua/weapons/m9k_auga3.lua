@@ -13,7 +13,8 @@ SWEP.DrawCrosshair = true
 SWEP.PrintName = "Steyr AUG A3"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Assault Rifles"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Assault Rifles"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

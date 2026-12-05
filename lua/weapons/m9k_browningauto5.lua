@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "Browning Auto 5"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Shotguns"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Shotguns"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

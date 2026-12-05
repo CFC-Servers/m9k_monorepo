@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "Pancor Jackhammer"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Shotguns"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Shotguns"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

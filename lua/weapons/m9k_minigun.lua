@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "M134 Minigun"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Machine Guns"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Machine Guns"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "Milkor Mk1"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Specialties"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Specialties"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

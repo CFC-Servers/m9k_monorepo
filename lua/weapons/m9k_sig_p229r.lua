@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "SIG Sauer P229R"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Pistols"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Pistols"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

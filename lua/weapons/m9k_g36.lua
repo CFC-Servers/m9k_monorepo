@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "G36"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Assault Rifles"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Assault Rifles"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false
