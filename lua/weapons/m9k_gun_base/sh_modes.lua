@@ -5,7 +5,7 @@ function SWEP:ToggleFiremode()
 	self:SetAutomatic(automatic)
 
 	if SERVER then
-		self:GetOwner():PrintMessage(HUD_PRINTTALK, automatic and "Automatic selected." or "Semi-automatic selected.")
+		self:GetOwner():PrintMessage(HUD_PRINTCENTER, automatic and "Automatic selected." or "Semi-automatic selected.")
 	end
 
 	self:SetNextAction(CurTime() + 0.2)
