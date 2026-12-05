@@ -65,6 +65,10 @@ SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 SWEP.AlwaysSilenced = false -- If set, always acts like the weapon is suppressed (disabling muzzle effects)
 
+-- Balancing
+SWEP.DeployTime = 0 -- 0 = animation-based
+SWEP.ReloadTime = 0
+
 if CLIENT then
 	-- Viewmodel offsets
 	SWEP.CustomIdlePos = Vector(0, 0, 0)
@@ -124,7 +128,7 @@ function SWEP:Deploy()
 	self:SetHoldType(self.HoldType)
 	self:SetActiveRecoil(angle_zero)
 
-	self:SetNextPrimaryFire(self:SetWeaponAnim(self:GetSilencer() and ACT_VM_DRAW_SILENCED or ACT_VM_DRAW))
+	self:SetNextPrimaryFire(self:SetWeaponAnim(self:GetSilencer() and ACT_VM_DRAW_SILENCED or ACT_VM_DRAW, self.DeployTime))
 
 	return true
 end
@@ -194,8 +198,8 @@ function SWEP:ShouldRunState()
 end
 
 function SWEP:ShouldAimState()
-	if not self.CanShootWhileRunning and self:GetRunning() then 
-		return false 
+	if not self.CanShootWhileRunning and self:GetRunning() then
+		return false
 	end
 
 	local ply = self:GetOwner()
@@ -212,10 +216,26 @@ function SWEP:UpdateStates()
 	self:SetAimState(math.Approach(self:GetAimState(), aiming and 1 or 0, rate))
 end
 
-function SWEP:SetWeaponAnim(act)
+function SWEP:SetWeaponAnim(act, time)
 	self:SendWeaponAnim(act)
 
-	local finish = CurTime() + self:SequenceDuration()
+	local duration = self:SequenceDuration()
+	local finish = CurTime()
+
+	if time and time > 0 then
+		finish = finish + time
+
+		local owner = self:GetOwner()
+
+		if owner:IsPlayer() then
+			local vm = owner:GetViewModel()
+
+			vm:SetPlaybackRate(duration / time)
+		end
+	else
+		finish = finish + duration
+	end
+
 	self:SetNextIdle(finish)
 
 	return finish

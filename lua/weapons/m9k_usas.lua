@@ -70,7 +70,7 @@ if CLIENT then
 end
 
 -- What a mess of a model
-function SWEP:SetWeaponAnim(act)
+function SWEP:SetWeaponAnim(act, time)
 	if self:IsReloading() and act == ACT_VM_IDLE then
 		act = ACT_SHOTGUN_RELOAD_FINISH
 	end
@@ -82,7 +82,7 @@ function SWEP:SetWeaponAnim(act)
 		return CurTime() + 1.7
 	end
 
-	return BaseClass.SetWeaponAnim(self, act)
+	return BaseClass.SetWeaponAnim(self, act, time)
 end
 
 list.Add("NPCUsableWeapons", {class = "m9k_usas", title = SWEP.PrintName, category = "M9K"})
