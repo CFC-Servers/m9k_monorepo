@@ -36,18 +36,18 @@ SWEP.Primary.Automatic = false
 SWEP.Primary.ClipSize = 6
 SWEP.Primary.DefaultClip = 30
 
-SWEP.Primary.RPM = 115 -- Rounds Per Minute
+SWEP.Primary.RPM = 120 -- Rounds Per Minute
 SWEP.Primary.NumShots = 1 -- Bullets fired per shot
-SWEP.Primary.Damage = 31 -- Damage per single bullet
+SWEP.Primary.Damage = 65 -- Damage per single bullet
 
 -- Spread
 SWEP.Primary.SpreadHip = 0.02 -- Spread when hipfiring
 SWEP.Primary.SpreadIronSights = 0.0001 -- Spread when fully zoomed in
 
 -- Recoil
-SWEP.Primary.KickUp = 10 -- Maximum up recoil (rise)
+SWEP.Primary.KickUp = 4 -- Maximum up recoil (rise)
 SWEP.Primary.KickDown = 0.5 -- Maximum down recoil (skeet)
-SWEP.Primary.KickHorizontal = 1 -- Maximum side recoil (koolaid)
+SWEP.Primary.KickHorizontal = 0.5 -- Maximum side recoil (koolaid)
 
 -- Sounds
 SWEP.Primary.Sound = "weapon_r_bull.single" -- Sound played when firing
