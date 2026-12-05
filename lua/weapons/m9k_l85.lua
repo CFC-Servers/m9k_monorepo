@@ -13,7 +13,8 @@ SWEP.DrawCrosshair = true
 SWEP.PrintName = "L85"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Assault Rifles"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Assault Rifles"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

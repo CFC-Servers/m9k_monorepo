@@ -10,7 +10,8 @@ SWEP.DrawWeaponInfoBox = false
 SWEP.PrintName = "Harpoon"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Specialties"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Specialties"
 
 SWEP.Slot = 0
 SWEP.SlotPos = 23

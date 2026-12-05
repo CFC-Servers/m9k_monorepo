@@ -13,7 +13,8 @@ SWEP.DrawCrosshair = true
 SWEP.PrintName = "M16A4 ACOG"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Assault Rifles"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Assault Rifles"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

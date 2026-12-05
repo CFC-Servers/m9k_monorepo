@@ -13,7 +13,8 @@ SWEP.DrawWeaponInfoBox = false
 SWEP.PrintName = "Orbital Strike Marker"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Specialties"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Specialties"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

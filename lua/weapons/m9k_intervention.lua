@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "Intervention"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Sniper Rifles"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Sniper Rifles"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

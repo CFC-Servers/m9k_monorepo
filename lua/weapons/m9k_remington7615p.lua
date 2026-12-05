@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "Remington 7615P"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Sniper Rifles"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Sniper Rifles"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false

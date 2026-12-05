@@ -11,7 +11,8 @@ end
 SWEP.PrintName = "TEC-9"
 SWEP.Author = "TankNut"
 
-SWEP.Category = "M9K Submachine Guns"
+SWEP.Category = "M9K"
+SWEP.SubCategory = "Submachine Guns"
 
 SWEP.Spawnable = true
 SWEP.AdminOnly = false
