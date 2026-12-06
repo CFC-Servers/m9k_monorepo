@@ -23,7 +23,9 @@ SWEP.SlotPos = 23
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 60
 
-SWEP.ViewModel = Model("models/weapons/v_pist_hk45.mdl")
+SWEP.ViewModel = Model("models/weapons/c_pist_hk45.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.1200
 SWEP.WorldModel = Model("models/weapons/w_hk45c.mdl")
 
 SWEP.HoldType = "pistol"
