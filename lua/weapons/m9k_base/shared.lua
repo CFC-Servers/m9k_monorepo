@@ -1,6 +1,7 @@
 AddCSLuaFile()
 
 SWEP.m_WeaponDeploySpeed = 10
+SWEP.ViewModelOffsetScale = 1
 
 AddCSLuaFile("cl_sck.lua")
 
@@ -95,16 +96,18 @@ if CLIENT then
 
 		x, y, z = offsetPos:Unpack()
 
+		local posFraction = fraction * (self.UseHands and self.ViewModelOffsetScale or 1)
+
 		local right = ang:Right()
-		right:Mul(fraction)
+		right:Mul(posFraction)
 		right:Mul(x)
 
 		local forward = ang:Forward()
-		forward:Mul(fraction)
+		forward:Mul(posFraction)
 		forward:Mul(y)
 
 		local up = ang:Up()
-		up:Mul(fraction)
+		up:Mul(posFraction)
 		up:Mul(z)
 
 		pos:Add(right)
