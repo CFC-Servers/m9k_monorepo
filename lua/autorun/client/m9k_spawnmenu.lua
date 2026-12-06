@@ -14,12 +14,13 @@ hook.Add( "PopulateWeapons", "M9K_SubCategories", function( content, tree )
         end
 
         for name in SortedPairs( subcategories ) do
-            local node = category:AddNode( name, "icon16/gun.png" )
+            local node = category:AddNode( name, "icon16/star.png" )
 
             node.DoClick = function( self )
-                -- Rebuild on selection so weapon auto-refresh is reflected here too.
                 if IsValid( self.PropPanel ) then
-                    self.PropPanel:Remove()
+                    content:SwitchPanel( self.PropPanel )
+
+                    return
                 end
 
                 local panel = vgui.Create( "ContentContainer", content )
