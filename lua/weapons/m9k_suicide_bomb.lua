@@ -42,10 +42,6 @@ end
 function SWEP:SetupDataTables()
 	self:NetworkVar("Float", "Delay")
 	self:NetworkVar("Float", "FinishPlant")
-
-	if SERVER then
-		self:SetDelay(5)
-	end
 end
 
 function SWEP:Deploy()
