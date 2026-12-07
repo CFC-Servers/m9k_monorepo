@@ -8,7 +8,7 @@ ENT.Spawnable = false
 ENT.AdminOnly = true
 ENT.DisableDuplicator = true
 ENT.CanTool = false
-ENT.StartingBombHealth = 100
+ENT.StartingHealth = 100
 
 if CLIENT then return end
 
@@ -27,7 +27,7 @@ function ENT:Initialize()
     end
 
     self.TimeLeft = CurTime() + 3
-    self.BombHealth = self.StartingBombHealth
+    self.BombHealth = self.StartingHealth
 end
 
 local maxDistVec = Vector( 100, 100, 100 )
