@@ -34,12 +34,12 @@ SWEP.Primary.Automatic = false
 SWEP.Primary.ClipSize = 7
 SWEP.Primary.DefaultClip = 30
 
-SWEP.Primary.RPM = 600 -- Rounds Per Minute
+SWEP.Primary.RPM = 325 -- Rounds Per Minute
 SWEP.Primary.NumShots = 1 -- Bullets fired per shot
-SWEP.Primary.Damage = 30 -- Damage per single bullet
+SWEP.Primary.Damage = 50 -- Damage per single bullet
 
 -- Spread
-SWEP.Primary.SpreadHip = 0.025 -- Spread when hipfiring
+SWEP.Primary.SpreadHip = 0.028 -- Spread when hipfiring
 SWEP.Primary.SpreadIronSights = 0.015 -- Spread when fully zoomed in
 
 -- Recoil
