@@ -13,8 +13,20 @@ hook.Add( "PopulateWeapons", "M9K_SubCategories", function( content, tree )
             end
         end
 
+        local subcategoryNames = {}
         for name in SortedPairs( subcategories ) do
-            local node = category:AddNode( name, "icon16/star.png" )
+            if name ~= "Specialties" then
+                table.insert( subcategoryNames, name )
+            end
+        end
+
+        if subcategories.Specialties then
+            table.insert( subcategoryNames, "Specialties" )
+        end
+
+        for _, name in ipairs( subcategoryNames ) do
+            local icon = name == "Specialties" and "icon16/bomb.png" or "icon16/gun.png"
+            local node = category:AddNode( name, icon )
 
             node.DoClick = function( self )
                 if IsValid( self.PropPanel ) then
