@@ -145,7 +145,7 @@ function SWEP:PrimaryAttack()
 	self:TakePrimaryAmmo(1)
 	self:SetNextPrimaryFire(CurTime() + 15)
 
-	if SERVER and self:Ammo1() == 0 then
+	if SERVER and self:Ammo1() == 0 and self.Primary.Ammo ~= "" then
 		self:StripRemove()
 	end
 end

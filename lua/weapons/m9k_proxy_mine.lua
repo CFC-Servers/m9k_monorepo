@@ -110,7 +110,7 @@ function SWEP:PlantMine()
 			ent:SetMoveType(MOVETYPE_VPHYSICS)
 		end
 
-		if self:Ammo1() == 0 then
+		if self:Ammo1() == 0 and self.Primary.Ammo ~= "" then
 			timer.Simple(0, function()
 				if not self:IsValid() or not ply:IsValid() then
 					return
