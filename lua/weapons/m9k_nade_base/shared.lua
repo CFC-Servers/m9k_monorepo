@@ -117,7 +117,7 @@ function SWEP:FinishReload()
 	self:SetHoldType("normal")
 	self:SetReloadTime(0)
 
-	if self:Ammo1() == 0 then
+	if self:Ammo1() == 0 and self.Primary.Ammo ~= "" then
 		if SERVER then
 			self:StripRemove()
 		end
