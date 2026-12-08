@@ -143,7 +143,7 @@ end
 
 function SWEP:IsEmpty()
 	if self:GetMaxClip1() == -1 then
-		return self:Ammo1() == 0
+		return self:Ammo1() == 0 and self.Primary.Ammo ~= ""
 	end
 
 	return self:Clip1() <= 0
