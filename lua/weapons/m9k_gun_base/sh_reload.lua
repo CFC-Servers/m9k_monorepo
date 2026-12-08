@@ -6,12 +6,20 @@ function SWEP:IsReloading()
 	return self:GetFinishReload() ~= 0
 end
 
+function SWEP:HasReserveAmmo()
+	if self.Primary.Ammo == "" then
+		return true
+	end
+
+	return self:Ammo1() > 0
+end
+
 function SWEP:CheckAmmo()
 	self:SetCheckAmmo(0)
 
 	if self:Clip1() > 0 then return end
 
-	if self:Ammo1() > 0 then
+	if self:HasReserveAmmo() then
 		self:StartReload()
 
 		return
@@ -26,9 +34,8 @@ end
 function SWEP:CanReload()
 	if self:IsReloading() then return false end
 	if self:Clip1() >= self:GetMaxClip1() then return false end
-	if self:Ammo1() == 0 then return false end
 
-	return true
+	return self:HasReserveAmmo()
 end
 
 function SWEP:StartReload()
@@ -44,9 +51,13 @@ function SWEP:FinishReload()
 	self:SetFinishReload(0)
 
 	local clip = self:Clip1()
-	local amount = math.min(self:GetMaxClip1() - clip, self:Ammo1())
+	local amount = self:GetMaxClip1() - clip
 
-	self:GetOwner():RemoveAmmo(amount, self:GetPrimaryAmmoType())
+	if self.Primary.Ammo ~= "" then
+		amount = math.min(amount, self:Ammo1())
+		self:GetOwner():RemoveAmmo(amount, self:GetPrimaryAmmoType())
+	end
+
 	self:SetClip1(clip + amount)
 end
 
