@@ -285,3 +285,14 @@ function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
 		return BaseClass.FireAnimationEvent(self, pos, ang, event, options, ent)
 	end
 end
+
+if CLIENT then
+	function SWEP:CustomAmmoDisplay()
+		if self.Primary.Ammo == "" and self.Primary.ClipSize > -1 then
+			return {
+				Draw = true,
+				PrimaryClip = self:Clip1()
+			}
+		end
+	end
+end
