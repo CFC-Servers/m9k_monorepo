@@ -95,11 +95,19 @@ if SERVER then
 	include("sv_npc.lua")
 end
 
+local cvar_DefaultClip = GetConVar("M9KDefaultClip")
+
 function SWEP:Initialize()
 	BaseClass.Initialize(self)
 
 	self:SetHoldType(self.HoldType)
 	self:SetAutomatic(self.Primary.Automatic)
+
+	local clip = cvar_DefaultClip:GetInt()
+
+	if clip >= 0 then
+		self.Primary.DefaultClip = self.Primary.ClipSize * clip
+	end
 
 	if CLIENT then
 		self.BaseViewModelFOV = self.ViewModelFOV
