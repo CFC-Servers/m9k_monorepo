@@ -23,7 +23,9 @@ SWEP.SlotPos = 22
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_ithaca_m37shot.mdl")
+SWEP.ViewModel = Model("models/weapons/c_ithaca_m37shot.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3288
 SWEP.WorldModel = Model("models/weapons/w_ithaca_m37.mdl")
 
 SWEP.HoldType = "shotgun"

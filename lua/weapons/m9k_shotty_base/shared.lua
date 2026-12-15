@@ -6,7 +6,8 @@ SWEP.Base = "m9k_gun_base"
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_rem870tactical.mdl")
+SWEP.ViewModel = Model("models/weapons/c_rem870tactical.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_remington_870_tact.mdl")
 
 SWEP.HoldType = "shotgun"
