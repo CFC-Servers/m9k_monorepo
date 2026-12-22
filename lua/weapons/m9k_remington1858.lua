@@ -30,13 +30,13 @@ SWEP.HoldType = "revolver"
 
 -- Stats
 SWEP.Primary.Ammo = "357"
-SWEP.Primary.Automatic = false
+SWEP.Primary.Automatic = true --fanning the hammer
 SWEP.Primary.ClipSize = 6
 SWEP.Primary.DefaultClip = 30
 
-SWEP.Primary.RPM = 150 -- Rounds Per Minute
+SWEP.Primary.RPM = 300 -- Rounds Per Minute
 SWEP.Primary.NumShots = 1 -- Bullets fired per shot
-SWEP.Primary.Damage = 34 -- Damage per single bullet
+SWEP.Primary.Damage = 35 -- Damage per single bullet
 
 -- Spread
 SWEP.Primary.SpreadHip = 0.025 -- Spread when hipfiring

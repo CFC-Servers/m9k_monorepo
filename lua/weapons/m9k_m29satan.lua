@@ -36,7 +36,7 @@ SWEP.Primary.DefaultClip = 30
 
 SWEP.Primary.RPM = 115 -- Rounds Per Minute
 SWEP.Primary.NumShots = 1 -- Bullets fired per shot
-SWEP.Primary.Damage = 32 -- Damage per single bullet
+SWEP.Primary.Damage = 70 -- Damage per single bullet
 
 -- Spread
 SWEP.Primary.SpreadHip = 0.015 -- Spread when hipfiring
