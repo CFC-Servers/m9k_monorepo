@@ -172,8 +172,6 @@ function SWEP:Suicide()
 	self:TakePrimaryAmmo(1)
 
 	if SERVER then
-		ply:Kill()
-
 		util.ScreenShake(pos, 2000, 255, 2.5, 1250)
 		util.BlastDamage(self, ply, pos, 500, 500)
 	end
