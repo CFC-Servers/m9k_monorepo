@@ -174,6 +174,10 @@ function SWEP:Suicide()
 	if SERVER then
 		util.ScreenShake(pos, 2000, 255, 2.5, 1250)
 		util.BlastDamage(self, ply, pos, 500, 500)
+
+		if ply:Alive() then
+			ply:Kill()
+		end
 	end
 
 	self:EmitSound("C4.Explode", 70)
