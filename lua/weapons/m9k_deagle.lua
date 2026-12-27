@@ -54,7 +54,7 @@ SWEP.Primary.Sound = "Weapon_TDegle.Single" -- Sound played when firing
 SWEP.Secondary.IronFOV = 55 -- This sucks, it'll work but SWEP.Secondary.ScopeZoom is better
 
 -- Extra modes
-SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
+SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 
 if CLIENT then
