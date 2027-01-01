@@ -23,7 +23,9 @@ SWEP.SlotPos = 46
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_remington_7615p.mdl")
+SWEP.ViewModel = Model("models/weapons/c_remington_7615p.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.4164
 SWEP.WorldModel = Model("models/weapons/w_remington_7615p.mdl")
 
 SWEP.HoldType = "ar2"

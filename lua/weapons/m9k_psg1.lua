@@ -23,7 +23,9 @@ SWEP.SlotPos = 45
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_psg1_snipe.mdl")
+SWEP.ViewModel = Model("models/weapons/c_psg1_snipe.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.2387
 SWEP.WorldModel = Model("models/weapons/w_hk_psg1.mdl")
 
 SWEP.HoldType = "rpg"
