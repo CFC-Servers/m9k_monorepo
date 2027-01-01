@@ -23,7 +23,9 @@ SWEP.SlotPos = 25
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 60
 
-SWEP.ViewModel = Model("models/weapons/v_pist_satan2.mdl")
+SWEP.ViewModel = Model("models/weapons/c_pist_satan2.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3312
 SWEP.WorldModel = Model("models/weapons/w_m29_satan.mdl")
 
 SWEP.HoldType = "revolver"
