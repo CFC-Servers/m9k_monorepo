@@ -42,10 +42,6 @@ end
 function SWEP:SetupDataTables()
 	self:NetworkVar("Float", "Delay")
 	self:NetworkVar("Float", "FinishPlant")
-
-	if SERVER then
-		self:SetDelay(5)
-	end
 end
 
 function SWEP:Deploy()
@@ -142,7 +138,7 @@ function SWEP:PlantC4()
 			ent:SetMoveType(MOVETYPE_VPHYSICS)
 		end
 
-		if self:Ammo1() == 0 then
+		if self:Ammo1() == 0 and self.Primary.Ammo ~= "" then
 			timer.Simple(0, function()
 				if not self:IsValid() or not ply:IsValid() then
 					return
@@ -176,10 +172,12 @@ function SWEP:Suicide()
 	self:TakePrimaryAmmo(1)
 
 	if SERVER then
-		ply:Kill()
-
 		util.ScreenShake(pos, 2000, 255, 2.5, 1250)
 		util.BlastDamage(self, ply, pos, 500, 500)
+
+		if ply:Alive() then
+			ply:Kill()
+		end
 	end
 
 	self:EmitSound("C4.Explode", 70)

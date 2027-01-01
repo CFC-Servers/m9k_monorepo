@@ -23,7 +23,9 @@ SWEP.SlotPos = 21
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_tcom_deagle.mdl")
+SWEP.ViewModel = Model("models/weapons/c_tcom_deagle.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.2387
 SWEP.WorldModel = Model("models/weapons/w_tcom_deagle.mdl")
 
 SWEP.HoldType = "pistol"
@@ -54,7 +56,7 @@ SWEP.Primary.Sound = "Weapon_TDegle.Single" -- Sound played when firing
 SWEP.Secondary.IronFOV = 55 -- This sucks, it'll work but SWEP.Secondary.ScopeZoom is better
 
 -- Extra modes
-SWEP.SelectiveFire = true -- If set, E+R switches between semi and full-auto
+SWEP.SelectiveFire = false -- If set, E+R switches between semi and full-auto
 SWEP.CanBeSilenced = false -- If set, E+RMB attaches a suppressor
 
 if CLIENT then
