@@ -23,7 +23,8 @@ SWEP.SlotPos = 21
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_invisible_nade.mdl")
+SWEP.ViewModel = Model("models/weapons/c_m61_frag.mdl")
+SWEP.UseHands = true
 SWEP.WorldModel = Model("models/weapons/w_grenade.mdl")
 
 -- Stats
@@ -34,9 +35,9 @@ SWEP.GrenadeClass = "m9k_thrown_m61"
 SWEP.VElements = {{
 	Model = Model("models/weapons/w_m61_fraggynade.mdl"),
 	Bone = "v_weapon.Flashbang_Parent",
-	Pos = Vector(0.194, -1.316, 0.54),
+	Pos = Vector(0.258, -1.751, 0.719),
 	Ang = Angle(-95.096, 12.285, -97.221),
-	Scale = Vector(1, 1, 1)
+	Scale = Vector(1.331, 1.331, 1.331)
 }}
 
 SWEP.WElements = {{
@@ -47,9 +48,3 @@ SWEP.WElements = {{
 	Scale = Vector(1.348, 1.348, 1.348)
 }}
 
-SWEP.ViewModelBoneMods = {
-	["v_weapon.Root16"] = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0), Ang = Angle(0.293, 0, 0)},
-	["v_weapon.Left_Thumb03"] = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0), Ang = Angle(-9.509, 4.019, -0.26)},
-	["v_weapon.Left_Thumb01"] = {Scale = Vector(1, 1, 1), Pos = Vector(-0.362, 0, 0), Ang = Angle(0.465, 15.345, 9.413)},
-	["v_weapon.Root17"] = {Scale = Vector(1, 1, 1), Pos = Vector(0, 0, 0), Ang = Angle(0.423, 12.668, 1.228)}
-}
