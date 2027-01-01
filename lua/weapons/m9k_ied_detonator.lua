@@ -75,7 +75,7 @@ function SWEP:Deploy()
 end
 
 function SWEP:PrimaryAttack()
-	if self:Ammo1() == 0 then
+	if self:Ammo1() == 0 and self.Primary.Ammo ~= "" then
 		self:EmitSound("HL2Player.UseDeny")
 		self:SetNextPrimaryFire(CurTime() + 0.2)
 		return
