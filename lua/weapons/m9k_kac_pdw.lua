@@ -23,7 +23,9 @@ SWEP.SlotPos = 44
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_kac_pdw1.mdl")
+SWEP.ViewModel = Model("models/weapons/c_kac_pdw1.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.0186
 SWEP.WorldModel = Model("models/weapons/w_kac_pdw.mdl")
 
 SWEP.HoldType = "smg"

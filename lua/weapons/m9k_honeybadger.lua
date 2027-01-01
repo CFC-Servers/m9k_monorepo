@@ -25,7 +25,9 @@ SWEP.SlotPos = 43
 SWEP.ViewModelFlip = false
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_aacbadger.mdl")
+SWEP.ViewModel = Model("models/weapons/c_aacbadger.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3304
 SWEP.WorldModel = Model("models/weapons/w_aac_honeybadger.mdl")
 
 SWEP.HoldType = "ar2"
