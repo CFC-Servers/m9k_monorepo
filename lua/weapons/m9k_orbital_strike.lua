@@ -40,9 +40,9 @@ SWEP.Secondary.DefaultClip = 0
 SWEP.VElements = {{
 	Model = "models/weapons/binos.mdl",
 	Bone = "binos_bone",
-	Pos = Vector(3.955, -0.110, -1.139),
+	Pos = Vector(5.200, -0.145, -1.497),
 	Ang = Angle(-2.829, 27.281, 105.791),
-	Scale = Vector(0.506, 0.506, 0.506)
+	Scale = Vector(0.666, 0.666, 0.666)
 }}
 
 local cvar_AdminOnly = GetConVar("OrbitalStrikeAdminOnly")
