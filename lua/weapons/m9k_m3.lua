@@ -23,7 +23,9 @@ SWEP.SlotPos = 24
 SWEP.ViewModelFlip = true
 SWEP.ViewModelFOV = 70
 
-SWEP.ViewModel = Model("models/weapons/v_benelli_m3_s90.mdl")
+SWEP.ViewModel = Model("models/weapons/c_benelli_m3_s90.mdl")
+SWEP.UseHands = true
+SWEP.ViewModelOffsetScale = 1.3164
 SWEP.WorldModel = Model("models/weapons/w_benelli_m3.mdl")
 
 SWEP.HoldType = "shotgun"
