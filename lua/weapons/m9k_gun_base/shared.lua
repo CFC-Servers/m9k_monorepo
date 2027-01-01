@@ -95,11 +95,19 @@ if SERVER then
 	include("sv_npc.lua")
 end
 
+local cvar_DefaultClip = GetConVar("M9KDefaultClip")
+
 function SWEP:Initialize()
 	BaseClass.Initialize(self)
 
 	self:SetHoldType(self.HoldType)
 	self:SetAutomatic(self.Primary.Automatic)
+
+	local clip = cvar_DefaultClip:GetInt()
+
+	if clip >= 0 then
+		self.Primary.DefaultClip = self.Primary.ClipSize * clip
+	end
 
 	if CLIENT then
 		self.BaseViewModelFOV = self.ViewModelFOV
@@ -143,7 +151,7 @@ end
 
 function SWEP:IsEmpty()
 	if self:GetMaxClip1() == -1 then
-		return self:Ammo1() == 0
+		return self:Ammo1() == 0 and self.Primary.Ammo ~= ""
 	end
 
 	return self:Clip1() <= 0
@@ -283,5 +291,16 @@ function SWEP:FireAnimationEvent(pos, ang, event, options, ent)
 
 	if CLIENT then -- weapon_base only defines FireAnimationEvent on the client
 		return BaseClass.FireAnimationEvent(self, pos, ang, event, options, ent)
+	end
+end
+
+if CLIENT then
+	function SWEP:CustomAmmoDisplay()
+		if self.Primary.Ammo == "" and self.Primary.ClipSize > -1 then
+			return {
+				Draw = true,
+				PrimaryClip = self:Clip1()
+			}
+		end
 	end
 end
