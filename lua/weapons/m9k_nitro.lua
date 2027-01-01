@@ -35,7 +35,7 @@ SWEP.GrenadeClass = "m9k_thrown_nitrox"
 SWEP.VElements = {{
 	Model = Model("models/weapons/w_nitro.mdl"),
 	Bone = "v_weapon.Flashbang_Parent",
-	Pos = Vector(-6.040, -9.606, -18.728),
+	Pos = Vector(0.878, -1.266, 0.172),
 	Ang = Angle(-164.236, 6.253, -97.573),
 	Scale = Vector(0.886, 0.886, 0.886)
 }}
